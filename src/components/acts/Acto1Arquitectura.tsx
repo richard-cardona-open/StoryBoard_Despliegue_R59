@@ -21,18 +21,19 @@ interface CajaDiag {
   tech?: string;
 }
 
-/** Iconos de tecnologías reales (archivos en /public) */
+/** Iconos de tecnologías reales (archivos en /public) — BASE_URL hace que funcionen en GitHub Pages */
+const B = import.meta.env.BASE_URL;
 const ICONOS_TEC: Record<string, string> = {
-  redis: '/redis-logo.svg',
-  oracle: '/oracle-svgrepo-com.svg',
-  nodejs: '/nodejs-svgrepo-com.svg',
-  solr: '/solr-svgrepo-com.svg',
-  tomcat: '/tomcat-svgrepo-com.svg',
-  superset: '/apache-superset.svg',
-  karaf: '/karaf-logo.svg',
-  postgresql: '/postgresql.svg',
-  activemq: '/apache_activemq-icon.svg',
-  loki: '/grafana-loki.svg',
+  redis: `${B}redis-logo.svg`,
+  oracle: `${B}oracle-svgrepo-com.svg`,
+  nodejs: `${B}nodejs-svgrepo-com.svg`,
+  solr: `${B}solr-svgrepo-com.svg`,
+  tomcat: `${B}tomcat-svgrepo-com.svg`,
+  superset: `${B}apache-superset.svg`,
+  karaf: `${B}karaf-logo.svg`,
+  postgresql: `${B}postgresql.svg`,
+  activemq: `${B}apache_activemq-icon.svg`,
+  loki: `${B}grafana-loki.svg`,
 };
 
 /** Zonas del diagrama */
