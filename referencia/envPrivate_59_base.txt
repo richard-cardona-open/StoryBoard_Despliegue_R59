@@ -1,0 +1,459 @@
+# --- Common ---
+# HA (Y o N)
+IS_HA=N 
+# HA (Y o N)
+IS_HA_MASTER=N 
+
+LANGUAGE=es
+PROJECT_NAME={PROJECT_NAME}
+BUSINESS_GROUPS={BUSINESS_GROUPS}
+
+SSL_DIR={SSL_DIR}
+CA_CERT={CA_CERT}
+PRIVATE_HOST={PRIVATE_HOST}
+PUBLIC_HOST={PUBLIC_HOST}
+PRIVATE_IP={PRIVATE_IP}
+# HA
+PRIVATE_MASTER_IP={PRIVATE_MASTER_IP}
+# 'bind' if IS_HA=Y
+QUEUES_DATA_VOLUME_TYPE=
+
+# sin -xms 
+SYNC_JMEMORY_MIN=512m
+# sin -xmx
+SYNC_JMEMORY_MAX=512m
+
+#sin https://
+PRIVATE_URL_REVERSE_PROXY={APP_URL}:{APP_PORT}
+
+#Sin https
+PUBLIC_URL_REVERSE_PROXY={PUBLIC_URL_REVERSE_PROXY}
+
+
+#           SECRETS
+#----------------------------------------------------
+# mayusculas
+AMEHCS={DB_SCHEMA}
+
+CNYSP=#SYNCHRONIZER_USER$2002
+REVRESPPAP=app_s3rv3r
+MOTSUCREVRESPPAP=APP#_$3RVER_CUST0M_TMP#
+IMRP=M0n1t0r3o
+PTFSREVRESAP={APP_FILES_SFTP_PWD}
+PTFSREVRESAP1=
+PTFSREVRESAP2=
+PTFSREVRESAP3=
+PTFSREVRESAP4=
+PPAEUQUS=admin
+PPAEUQAP=admin
+TNIEUQAP=admin
+TNIEUQUS=admin
+BUPYEKWP=ch4ng3!t_SyNc2024
+XOBPAMYEKIPA=pk.eyJ1IjoiZGVtb3N1c2EiLCJhIjoiY21jbTE0d2VyMGdpeDJqcHk1dnh6YnN5NSJ9.tuHb6URIjRU9fNA_WqGMNw
+BDHSADU={DB_INSTANCE}
+BDHSADN=DashDB_{DB_INSTANCE}
+BDHSADP=password0123
+RGMPERP=
+DWPCEXEAD=ch4ng3!t_Ex3c2024
+DWPFNOCAD=ch4ng3!t_C0nfig2024
+DRAOBHSADMDAP=password0123_adm
+DRAOBHSADP=BoV6k4hQjLvCOt7Ph212
+BEWECIVRESP=ch4ng3!t_SyNc2024
+DRAOBHSADAOC=
+DRAOBHSADAOS=
+
+
+#             LOGS 
+# --------------------------------------------------
+
+  LOGS_SIZE=-1GB
+  LOGS_MAXDAYS=-7
+  LOGS_MANAGEMENT_URL=http://10.60.70.114:3010/loki/api/v1/push
+  LOGS_MANAGEMENT_CA={LOGS_MANAGEMENT_CA}
+
+
+
+#             DATABASE 
+# --------------------------------------------------
+
+  DB_PORT={DB_PORT}
+  DB_HOST={DB_HOST}
+  DB_INSTANCE={DB_INSTANCE}
+  DB_TID=1
+
+
+
+#             CACHE
+# --------------------------------------------------
+
+  CACHE_PORT={CACHE_PORT}
+  CACHE_CERT={CACHE_CERT}
+  CACHE_KEY={CACHE_KEY}
+  CACHE_METRICS_PORT={CACHE_METRICS_PORT}
+  CACHE_MAXMEMORY=720m
+  CACHE_MAX_CON=1000
+  CACHE_MAX_WAIT_MILLIS=45000
+  CACHE_MIN_IDLE=100
+  CACHE_SUBNET={CACHE_SUBNET}
+  CACHE_CPU_LIMIT=1
+  CACHE_MEM_LIMIT=1024m
+
+
+#             CACHE HA
+# --------------------------------------------------
+  CACHE_MASTER_PORT={CACHE_MASTER_PORT}
+  CACHE_SENTINEL_NODE_LIST=
+
+#             CACHE SENTINEL
+# --------------------------------------------------
+
+  CACHE_SENTINEL_PORT=
+  CACHE_SENTINEL_METRICS_PORT=
+  CACHE_SENTINEL_SUBNET=
+  CACHE_SENTINEL_QUORUM=  
+  CACHE_SENTINEL_CPU_LIMIT=
+  CACHE_SENTINEL_MEM_LIMIT=
+
+
+#             QUEUESAPP 
+# --------------------------------------------------
+  # SPOF y HA
+  QUEUESAPP_URL={QUEUESAPP_URL}
+  QUEUESAPP_PORT={QUEUESAPP_PORT}
+  QUEUESAPP_CONSOLE_PORT={QUEUESAPP_CONSOLE_PORT}
+  QUEUESAPP_METRICS_PORT={QUEUESAPP_METRICS_PORT}
+  QUEUESAPP_JMX_PORT={QUEUESAPP_JMX_PORT}
+  QUEUESAPP_CERT={QUEUESAPP_CERT}
+  QUEUESAPP_KEY={QUEUESAPP_KEY}
+  QUEUESAPP_SUBNET={QUEUESAPP_SUBNET}
+  # sin -Xms
+  QUEUESAPP_JMEMORY_MIN=716m
+  # sin -Xmx
+  QUEUESAPP_JMEMORY_MAX=716m
+  QUEUESAPP_CPU_LIMIT=1
+  QUEUESAPP_MEM_LIMIT=1024m
+
+
+#             QUEUESAPP HA
+# --------------------------------------------------
+  # Variables de Alta Disponibilidad (HA)
+  # Path a NFS: /mnt/nfs/queuesapp (solo si bind)
+  QUEUESAPP_DATA_SOURCE= 
+ 
+
+#             APPLICATION
+# ----------------------------------------------------------
+
+    #                ge_websites
+    #-------------------------------------------------------
+    APP_WEBSITE_ID=1
+    APP_WEBSITE_MAVEN_ID=8
+
+
+    #                container 
+    # ------------------------------------------------------
+
+      APP_PORT={APP_PORT}
+      APP_CUSTOM_PORT={APP_CUSTOM_PORT}
+      APP_JMX_PORT={APP_JMX_PORT}
+      APP_URL={APP_URL}  #sin https
+      APP_CERT={APP_CERT}
+      APP_KEY={APP_KEY}
+      # sin -xms
+      APP_JMEMORY_MIN=2867m
+      # sin -xmx
+      APP_JMEMORY_MAX=2867m
+      APP_CPU_LIMIT=2
+      APP_MEM_LIMIT=4352m
+      APP_SUBNET={APP_SUBNET}
+      APP_GRACE_PERIOD=300
+
+
+    #                config.js 
+    # ------------------------------------------------------
+
+      APP_IIS_URL=
+
+
+    #                context.xml 
+    # ------------------------------------------------------
+
+      APP_MAIN={DB_INSTANCE}
+
+
+    #                server.xml 
+    # ------------------------------------------------------
+
+
+    APP_MAX_THREADS=100
+    APP_MAX_POOL_SIZE=300
+    APP_MIN_POOL_SIZE=120
+    APP_INITIAL_POOL_SIZE=150
+    APP_MAX_CONN_REUSE_TIME=300
+
+
+    #                batchJobsExecutor.properties 
+    # ------------------------------------------------------
+      
+
+    APP_BATCH_CNSMR=8
+    APP_BATCH_PROCESSORS=15
+    APP_BATCH_PARALLEL=5
+    APP_BATCH_TIME_CHECK=35
+ 
+    #                notification.properties 
+    # ------------------------------------------------------
+
+    # SMTP
+    APP_NOTIF_SMTP_CNSMR=2
+    APP_NOTIF_SMTP_REDELIVERY_DELAY=1
+    APP_NOTIF_SMTP_MAX_REDELIVERIES=1
+    
+    # NEXMO
+    APP_NOTIF_NEXMO_CNSMR=2
+    APP_NOTIF_NEXMO_REDELIVERY_DELAY=1
+    APP_NOTIF_NEXMO_MAX_REDELIVERIES=1
+    
+    # TWILIO
+    APP_NOTIF_TWILIO_CNSMR=2
+    APP_NOTIF_TWILIO_REDELIVERY_DELAY=1
+    APP_NOTIF_TWILIO_MAX_REDELIVERIES=1
+    
+    # TWITTER
+    APP_NOTIF_TWITTER_CNSMR=2
+    APP_NOTIF_TWITTER_REDELIVERY_DELAY=1
+    APP_NOTIF_TWITTER_MAX_REDELIVERIES=1
+    
+
+
+    #               filegateway.properties 
+    # ------------------------------------------------------
+    
+    APP_FILES_CNSMR=4
+    
+    # ------ Default profile -----------------------------
+    
+      APP_FILES_SFTP_HOST={APP_FILES_SFTP_HOST}
+      APP_FILES_SFTP_PORT=22
+      APP_FILES_SFTP_USER={APP_FILES_SFTP_USER}
+      APP_FILES_SFTP_BASE_DIR={APP_FILES_SFTP_BASE_DIR}
+    
+    # ------- Profile 1 ------------------------------------------------
+    
+    APP_FILES_SFTP_PROFILE1=
+    APP_FILES_SFTP_PROFILE1_HOST=
+    APP_FILES_SFTP_PROFILE1_PORT=
+    APP_FILES_SFTP_PROFILE1_USER=
+    APP_FILES_SFTP_PROFILE1_BASE_DIR=
+    
+    # ------- Profile 2 ------------------------------------------------
+    
+    APP_FILES_SFTP_PROFILE2=
+    APP_FILES_SFTP_PROFILE2_HOST=
+    APP_FILES_SFTP_PROFILE2_PORT=
+    APP_FILES_SFTP_PROFILE2_USER=
+    APP_FILES_SFTP_PROFILE2_BASE_DIR=
+    
+    # ------- Profile 3 ------------------------------------------------
+    
+    APP_FILES_SFTP_PROFILE3=
+    APP_FILES_SFTP_PROFILE3_HOST=
+    APP_FILES_SFTP_PROFILE3_PORT=
+    APP_FILES_SFTP_PROFILE3_USER=
+    APP_FILES_SFTP_PROFILE3_BASE_DIR=
+    
+    # ------- Profile 4 ------------------------------------------------
+    
+    APP_FILES_SFTP_PROFILE4=
+    APP_FILES_SFTP_PROFILE4_HOST=
+    APP_FILES_SFTP_PROFILE4_PORT=
+    APP_FILES_SFTP_PROFILE4_USER=
+    APP_FILES_SFTP_PROFILE4_BASE_DIR=
+
+
+    #                internalcommunication.properties 
+    # ------------------------------------------------------
+ 
+    APP_INTER_COMM_THREAD=20
+    APP_NO_PRIO_MIN_CNSMR=2
+    APP_NO_PRIO_MAX_CNSMR=5
+    APP_PRIO_PROCES=5
+    
+    #                routeBuilder.properties 
+    # ------------------------------------------------------
+    APP_ROUTER_POOL=10
+    APP_ROUTER_MAX_POOL=200
+    APP_ROUTER_MAX_QUEUE=10
+    APP_ROUTER_DEFULT_CNSMR=20
+    APP_ROUTER_DEFULT_TIMEOUT=3000
+    APP_ROUTER_AMI_CNSMR=20
+    APP_ROUTER_AMI_TIMEOUT=3000
+    APP_ROUTER_MDM_CNSMR=20
+    APP_ROUTER_MDM_TIMEOUT=3000
+    APP_ROUTER_INTEGRATION_CNSMR=20
+    APP_ROUTER_INTEGRATION_TIMEOUT=3000
+
+
+
+   #                workflowEngine.properties
+    # -----------------------------------------------
+    APP_WORK_CNSMR=5
+    APP_WORK_MAX_CNSMR=10
+    APP_WORK_MAX_DELAY=20736000
+    APP_WORK_MAX_CLONE=100
+    APP_WORK_MAX_RETRY_TIME=60
+    APP_WORK_LOCK_TIME=10
+    
+ 
+    #                customGateway.properties ----
+    # ------------------------------------------------------
+      
+       APP_CUSTOM_REQUEST_URL={APP_URL}:{APP_CUSTOM_PORT}
+
+
+#             SEARCHENGINE  
+# -------------------------------------------------
+
+  SEARCH_PORT={SEARCH_PORT}
+  SEARCH_JMX_PORT={SEARCH_JMX_PORT}
+  # sin https
+  SEARCH_URL={APP_URL}:{SEARCH_PORT}
+  SEARCH_KEY={SEARCH_KEY}
+  SEARCH_CERT={SEARCH_CERT}
+  SEARCH_SUBNET={SEARCH_SUBNET}
+  SEARCH_CPU_LIMIT=1
+  SEARCH_MEM_LIMIT=1024m
+  # sin -Xms
+  SEARCH_JMEMORY_MIN=720m
+  # sin -Xmx
+  SEARCH_JMEMORY_MAX=720m
+
+
+#             LOGCOLLECTORPRIV
+# --------------------------------------------------
+
+  LOGSPRIV_SUBNET={LOGSPRIV_SUBNET}
+  LOGSPRIV_CPU_LIMIT=1
+  LOGSPRIV_MEM_LIMIT=256m
+  LOGSCOLLECTOR_CERT={LOGSCOLLECTOR_CERT}
+  LOGSCOLLECTOR_KEY={LOGSCOLLECTOR_KEY}
+
+
+
+#             QUEUESINT
+# --------------------------------------------------
+
+  QUEUESINT_PORT={QUEUESINT_PORT}
+  QUEUESINT_CONSOLE_PORT={QUEUESINT_CONSOLE_PORT}
+  QUEUESINT_METRICS_PORT={QUEUESINT_METRICS_PORT}
+  QUEUESINT_JMX_PORT={QUEUESINT_JMX_PORT}
+  QUEUESINT_CERT={QUEUESINT_CERT}
+  QUEUESINT_KEY={QUEUESINT_KEY}
+  QUEUESINT_SUBNET={QUEUESINT_SUBNET}
+   # sin -xms
+  QUEUESINT_JMEMORY_MIN=720m
+   # sin -xms
+  QUEUESINT_JMEMORY_MAX=720m
+  QUEUESINT_CPU_LIMIT=1
+  QUEUESINT_MEM_LIMIT=1024m
+  # SPOF y HA
+  QUEUESINT_URL={PRIVATE_HOST}:QUEUESINT_PORT}
+
+#            QUEUESINT HA
+# --------------------------------------------------
+  # Path a NFS: /mnt/nfs/queuesint (solo si bind)
+  QUEUESINT_DATA_SOURCE=
+
+
+
+#             DASHBOARDCACHE
+# --------------------------------------------------
+  DASHBOARD_CACHE_PORT={DASHBOARD_CACHE_PORT}
+  DASHBOARD_CACHE_METRICS_PORT={DASHBOARD_CACHE_METRICS_PORT}
+  DASHBOARD_CACHE_MAXMEMORY=360m
+  DASHBOARD_CACHE_CERT={DASHBOARD_CACHE_CERT}
+  DASHBOARD_CACHE_KEY={DASHBOARD_CACHE_KEY}
+  DASHBOARD_CACHE_SUBNET={DASHBOARD_CACHE_SUBNET}
+  DASHBOARD_CACHE_CPU_LIMIT=1
+  DASHBOARD_CACHE_MEM_LIMIT=512m
+
+#             DASHBOARDCACHE HA
+# --------------------------------------------------
+  DASHBOARD_CACHE_MASTER_PORT=
+
+
+
+#             DASHBOARD_CACHE SENTINEL
+# --------------------------------------------------
+
+  DASHBOARD_CACHE_SENTINEL_PORT=
+  DASHBOARD_CACHE_SENTINEL_METRICS_PORT=
+  DASHBOARD_CACHE_SENTINEL_SUBNET={DASHBOARD_CACHE_SENTINEL_SUBNET}
+  DASHBOARD_CACHE_SENTINEL_QUORUM=
+  DASHBOARDCACHE_SENTINEL_CPU_LIMIT=0.5
+  DASHBOARDCACHE_SENTINEL_MEM_LIMIT=128m
+
+
+#             DASHBOARDDB
+# --------------------------------------------------
+  DASHBOARD_DB_PORT={DASHBOARD_DB_PORT}
+  DASHBOARD_DB_METRICS_PORT={DASHBOARD_DB_METRICS_PORT}
+  DASHBOARD_DB_CERT={DASHBOARD_DB_CERT}
+  DASHBOARD_DB_KEY={DASHBOARD_DB_KEY}
+  DASHBOARD_DB_SUBNET={DASHBOARD_DB_SUBNET}
+  DASHBOARD_DB_CPU_LIMIT=0.5
+  DASHBOARD_DB_MEM_LIMIT=256m
+
+
+
+#             DASHBOARDDB HA
+# ----------------------------------------------------
+  DASHBOARD_DB_MASTER_PORT={DASHBOARD_DB_MASTER_PORT}
+
+
+
+
+#             DASHBOARDDB MANAGER
+# ----------------------------------------------------
+  
+  # 0:IP_MASTER:PORT_MASTER,1:IP_REPLICA:PORT_REPLICA
+  DASHBOARD_DB_NODES=0:{PRIVATE_HOST}:{DASHBOARD_DB_PORT}
+  DASHBOARD_DB_MANAGER_PORT=
+  DASHBOARD_DB_MANAGER_METRICS_PORT=
+  DASHBOARD_DB_MANAGER_CERT={DASHBOARD_DB_MANAGER_CERT}
+  DASHBOARD_DB_MANAGER_KEY={DASHBOARD_DB_MANAGER_KEY}
+  DASHBOARD_DB_MANAGER_SUBNET={DASHBOARD_DB_MANAGER_SUBNET}
+  DASHBOARD_DB_MANAGER_CPU_LIMIT=1
+  DASHBOARD_DB_MANAGER_MEM_LIMIT=128m
+  
+
+#             DASHBOARD
+# --------------------------------------------------
+
+
+  #sin https//
+  DASHBOARD_URL={APP_URL}:{DASHBOARD_PORT}
+  DASHBOARD_PORT={DASHBOARD_PORT}
+  DASHBOARD_METRICS_PORT={DASHBOARD_METRICS_PORT}
+  DASHBOARD_DB_HOSTS={PRIVATE_HOST}
+  DASHBOARD_CACHE_NODES={PRIVATE_HOST}:{DASHBOARD_CACHE_PORT}
+  DASHBOARD_DECIMAL_CHR=,
+  DASHBOARD_THOUSANDS_CHR=.
+  DASHBOARD_CURRENCY_PREFIX=$
+  DASHBOARD_CURRENCY_SUFIX=CRC
+  DASHBOARD_GROUPING_NUMBER=3
+  DASHBOARD_GRACE_PERIOD=300
+  #(2*CPU) + 1
+  DASHBOARD_WORKER_AMOUNT=5
+  DASHBOARD_WORKER_CONNECTIONS_AMOUNT=4
+
+  #openssl rand -base64 42
+  KSHSAD=G4LwiYCLtwO1c5my/FBceJHWoDKg/eHncZiMaOoxz/XPnGM5kPwe5967
+  DASHBOARD_WEBSITE_ID=9
+  DASHBOARD_REVERSE_PROXY_PREFIX=
+
+  DASHBOARD_CERT={DASHBOARD_CERT}
+  DASHBOARD_KEY={DASHBOARD_KEY}
+  DASHBOARD_SUBNET={DASHBOARD_SUBNET}
+  DASHBOARD_CPU_LIMIT=2
+  DASHBOARD_MEM_LIMIT=3072m

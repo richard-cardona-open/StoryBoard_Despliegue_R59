@@ -1,0 +1,88 @@
+import type { Contenedor, Zona } from './tipos';
+
+/** Contenedores por servidor (acto 1) */
+export const CONTENEDORES: Record<'priv' | 'pub' | 'bd', Contenedor[]> = {
+  priv: [
+    { c: 'cache', s: 'Caché', src: 'arq',
+      d: 'Mediante un gestor de base de datos en memoria se mantiene la información de sesión y los datos de acceso frecuente.',
+      img: 'openintl_cache.zip', cert: '01_Cache' },
+    { c: 'queuesapp', s: 'Colas de aplicación', src: 'arq',
+      d: 'Repositorio de mensajes para los diferentes componentes de Smartflex. La comunicación segura se establece mediante el protocolo TLS 1.2 para las interacciones entrantes y salientes con otros sistemas, así como entre los diversos componentes del sistema.',
+      img: 'openintl_queuesapp.zip', cert: '02_QueuesApp' },
+    { c: 'application', s: 'Aplicación', src: 'arq',
+      d: 'Ejecuta la lógica de negocio de la plataforma y es responsable de la gestión del acceso a los recursos. También actúa como el back end para las solicitudes de los usuarios. Aloja características como la pasarela de archivos, el motor de Workflow y el Framework.',
+      img: 'openintl_application.zip', cert: '03_Application' },
+    { c: 'searchengine', s: 'Búsqueda', src: 'arq',
+      d: 'Acelera los procesos de búsqueda de información gracias a la organización eficiente de los documentos.',
+      img: 'openintl_searchengine.zip', cert: '04_SearchEngine' },
+    { c: 'logscollectorpriv', s: 'Recolector de logs', src: 'ig',
+      d: 'Envía los logs de todos los servicios al Administrador de Logs definido por el operador. Mantiene la trazabilidad de los logs enviados y reenvía los que quedan pendientes en caso de caída. Se levanta en cada nodo.',
+      img: 'openintl_logscollectorpriv.zip', cert: '05_LogsCollectorPri' },
+    { c: 'queuesint', s: 'Colas de integración', src: 'arq',
+      d: 'Repositorio de mensajes para los diferentes componentes de Smartflex. La comunicación segura se establece mediante el protocolo TLS 1.2 para las interacciones entrantes y salientes con otros sistemas, así como entre los diversos componentes del sistema.',
+      img: 'openintl_queuesint.zip', cert: '06_QueuesInt' },
+    { c: 'dashboardcache', s: 'Caché de tableros inteligentes', src: 'usr',
+      d: 'Servicio caché de tableros inteligentes. Cuenta con puerto de acceso, puerto de métricas, certificado, llave del certificado y subred Docker propios, además de límites de CPU y memoria configurables. La dirección del nodo de caché se declara como IP y puerto (ejemplo: 172.26.28.8:6379).',
+      img: 'openintl_dashboardcache.zip', cert: '07_DashboardCache' },
+    { c: 'dashboarddb', s: 'Base de datos de tableros inteligentes', src: 'usr',
+      d: 'Servicio de base de datos de tableros inteligentes. No hay descripción funcional adicional en el material disponible. Su componente administrador utiliza una imagen propia (openintl_dashboarddbmanager.zip), que pertenece al alcance de alta disponibilidad, excluido de esta capacitación.',
+      img: 'openintl_dashboarddb.zip', cert: '08_DashboardDB' },
+    { c: 'dashboard', s: 'Tableros inteligentes', src: 'arq',
+      d: 'Responsable de gestionar solicitudes de aplicaciones tipo tablero de control. Se encarga de proveer las fuentes de datos, así como de la construcción de los tableros.',
+      img: 'openintl_dashboard.zip', cert: '09_Dashboard' },
+  ],
+  pub: [
+    { c: 'portal', s: 'Portal de autogestión', src: 'arq',
+      d: 'Recibe todas las solicitudes del Portal de autogestión y es responsable de gestionarlas con el servicio de aplicación.',
+      img: 'openintl_portal.zip', cert: '10_Portal' },
+    { c: 'ordersmanagement', s: 'Gestión de órdenes', src: 'arq',
+      d: 'Controlador para solicitudes procedentes de la aplicación de gestión para fuerza de trabajo. Es responsable de establecer sesiones seguras con clientes móviles y mediar solicitudes al servicio de la aplicación.',
+      img: 'openintl_ordersmanagement.zip', cert: '11_OrdersMgt' },
+    { c: 'integration', s: 'Integración', src: 'arq',
+      d: 'Proporciona un entorno para el despliegue de la API REST/SOAP, además de brindar soporte a patrones de integración empresarial. Las integraciones son bidireccionales, desde Smartflex hasta sistemas externos y viceversa. Actúa como un único punto de entrada para que los sistemas clientes accedan a múltiples servicios de backend, al tiempo que proporciona autenticación, transformación de solicitudes y respuestas, y monitoreo. Soporta además integraciones bidireccionales mediante archivos de texto con codificación UTF-8.',
+      img: 'openintl_integration.zip', cert: '12_Integration' },
+    { c: 'chat', s: 'Chat', src: 'arq',
+      d: 'Proporciona un canal de comunicación bidireccional entre los usuarios del portal de autogestión y los representantes de servicio al cliente.',
+      img: 'openintl_chat.zip', cert: '13_Chat' },
+    { c: 'notifications', s: 'Notificaciones', src: 'arq',
+      d: 'Habilita un canal de comunicación con clientes web para la transmisión de mensajes de notificación.',
+      img: 'openintl_notifications.zip', cert: '14_Notifications' },
+    { c: 'logscollectorpub', s: 'Recolector de logs', src: 'ig',
+      d: 'Envía los logs de todos los servicios al Administrador de Logs definido por el operador. Mantiene la trazabilidad de los logs enviados y reenvía los que quedan pendientes en caso de caída. Se levanta en cada nodo.',
+      img: 'openintl_logscollectorpub.zip', cert: '15_LogsCollectorPub' },
+  ],
+  bd: [
+    { c: 'Data Base (Oracle)', s: 'Servicio de base de datos', src: 'arq',
+      d: 'El sistema de gestión de bases de datos de Oracle proporciona almacenamiento persistente a Smartflex.',
+      img: '—', cert: '—' },
+  ],
+};
+
+/** Servidores del despliegue (acto 1) */
+export const ZONAS: Zona[] = [
+  { k: 'priv', t: 'Servidor privado', z: '10 contenedores',
+    desc: 'Aloja los servicios que no requieren estar expuestos a internet.' },
+  { k: 'pub', t: 'Servidor público', z: '5 contenedores',
+    desc: 'Aloja los servicios que podrían requerir estar expuestos a internet dependiendo lo que requiera el negocio.' },
+  { k: 'bd', t: 'Servidor de base de datos', z: 'Oracle',
+    desc: 'Servidor dedicado al motor de base de datos Oracle. No aloja contenedores de servicio de Smartflex.' },
+];
+
+/** Filas del detalle del acto 1: contenedor / imagen / certificado / servidor / fuente */
+export const TABLA_CONTENEDORES: Array<[string, string, string, string, string, string]> = [
+  ['1', 'cache', 'openintl_cache.zip', '01_Cache', 'privado', 'arquitectura'],
+  ['2', 'queuesapp', 'openintl_queuesapp.zip', '02_QueuesApp', 'privado', 'arquitectura'],
+  ['3', 'application', 'openintl_application.zip', '03_Application', 'privado', 'arquitectura'],
+  ['4', 'searchengine', 'openintl_searchengine.zip', '04_SearchEngine', 'privado', 'arquitectura'],
+  ['5', 'logscollectorpriv', 'openintl_logscollectorpriv.zip', '05_LogsCollectorPri', 'privado', 'IG_21 §7'],
+  ['6', 'queuesint', 'openintl_queuesint.zip', '06_QueuesInt', 'privado', 'arquitectura'],
+  ['7', 'dashboardcache', 'openintl_dashboardcache.zip', '07_DashboardCache', 'privado', 'definición usuario'],
+  ['8', 'dashboarddb', 'openintl_dashboarddb.zip', '08_DashboardDB', 'privado', 'definición usuario'],
+  ['9', 'dashboard', 'openintl_dashboard.zip', '09_Dashboard', 'privado', 'arquitectura'],
+  ['10', 'portal', 'openintl_portal.zip', '10_Portal', 'público', 'arquitectura'],
+  ['11', 'ordersmanagement', 'openintl_ordersmanagement.zip', '11_OrdersMgt', 'público', 'arquitectura'],
+  ['12', 'integration', 'openintl_integration.zip', '12_Integration', 'público', 'arquitectura'],
+  ['13', 'chat', 'openintl_chat.zip', '13_Chat', 'público', 'arquitectura'],
+  ['14', 'notifications', 'openintl_notifications.zip', '14_Notifications', 'público', 'arquitectura'],
+  ['15', 'logscollectorpub', 'openintl_logscollectorpub.zip', '15_LogsCollectorPub', 'público', 'IG_21 §7'],
+];

@@ -1,0 +1,2232 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboard · Despliegue Smartflex 8.59</title>
+<style>
+:root{
+  --bg:#0a1120;--panel:#0d1828;--line:#1e3350;--txt:#e7eefc;--mut:#8aa2c4;
+  --acc:#22d3ee;--acc2:#3b82f6;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:"Segoe UI",system-ui,sans-serif;color:var(--txt);
+background:radial-gradient(900px 500px at 12% -10%,#16294a,transparent),var(--bg);min-height:100vh}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:19px;margin:0 0 3px}
+.sub{color:var(--mut);font-size:12.5px;margin:0 0 14px}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.prog{flex:1;min-width:180px;height:5px;border-radius:99px;background:#12203a;overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:99px;
+background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .45s ease}
+.mode{font-family:inherit;font-size:11px;padding:6px 11px;border-radius:8px;
+border:1px solid var(--line);background:#0e1828;color:var(--mut);cursor:pointer;transition:.2s}
+.mode:hover{color:#fff;border-color:#2c4c76}
+.mode.on{border-color:var(--acc);color:var(--acc);background:#0f2b3d}
+
+.layout{display:grid;grid-template-columns:286px 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+
+.rail{background:linear-gradient(180deg,#0f1a2b,#0b1422);border:1px solid var(--line);
+border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:3px}
+.ritem{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:9px;
+border:1px solid transparent;background:transparent;color:var(--mut);cursor:pointer;
+text-align:left;font-size:12px;transition:.22s;width:100%;font-family:inherit}
+.ritem:hover{background:#12233a;color:#dff3ff}
+.ritem.on{background:#12233a;border-color:#26507a;color:#fff;box-shadow:0 0 0 1px rgba(34,211,238,.18)}
+.rn{width:20px;height:20px;flex:0 0 20px;border-radius:50%;display:grid;place-items:center;
+font-size:10px;font-weight:700;background:#16253a;border:1px solid var(--line);color:var(--mut)}
+.ritem.on .rn{background:var(--acc);color:#04222b;border-color:var(--acc)}
+.rt{flex:1;line-height:1.25}
+.rd{width:6px;height:6px;border-radius:50%;flex:0 0 6px}
+.rd.doc{background:var(--ok)} .rd.par{background:var(--warn)} .rd.gap{background:var(--bad)}
+
+.stage{background:linear-gradient(180deg,#0f1a2b,#0b1422);border:1px solid var(--line);
+border-radius:14px;padding:18px;box-shadow:0 30px 70px -45px #000}
+.badge{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+color:var(--acc);background:#0f2b3d;border:1px solid #1c4a63;padding:3px 8px;border-radius:6px;margin-bottom:8px}
+h2{font-size:16px;margin:0 0 5px}
+.desc{color:var(--mut);font-size:12px;line-height:1.6;margin:0 0 12px}
+
+.substeps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.ss{display:flex;align-items:center;gap:6px;font-size:10px;padding:4px 10px 4px 4px;
+border-radius:20px;background:#0e1a2b;border:1px solid #16263d;color:var(--mut);
+transition:.25s;cursor:pointer;font-family:inherit;text-align:left}
+.ss:hover{border-color:#2c4c76;color:#dff3ff;background:#12233a}
+.ss b{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;
+font-size:8.5px;background:#16253a;border:1px solid var(--line);color:var(--mut);
+font-weight:700;transition:.25s}
+.ss.on{border-color:var(--acc);color:#dff3ff;background:#0f2b3d;
+box-shadow:0 0 0 1px rgba(34,211,238,.2)}
+.ss.on b{background:var(--acc);color:#04222b;border-color:var(--acc)}
+
+.canvas{min-height:300px;border:1px dashed #1a2c46;border-radius:12px;padding:14px;
+background:#080f1b;overflow:auto}
+
+details.det{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:#0b1422;overflow:hidden}
+details.det summary{padding:9px 12px;font-size:11.5px;color:var(--acc);cursor:pointer;
+list-style:none;display:flex;align-items:center;gap:7px;transition:.2s}
+details.det summary::-webkit-details-marker{display:none}
+details.det summary::before{content:"▸";font-size:10px;transition:.2s}
+details.det[open] summary::before{transform:rotate(90deg)}
+details.det summary:hover{background:#0f1a2b}
+.detbody{padding:12px;border-top:1px solid var(--line);font-size:11px;line-height:1.65;color:var(--mut)}
+
+.gapnote{margin-top:12px;font-size:11.5px;color:var(--warn);line-height:1.55;
+background:#241a06;border:1px solid #5c4410;border-radius:9px;padding:9px 11px}
+.gapnote.ok{color:var(--ok);background:#07160f;border-color:#1c5c4a}
+
+.ctrl{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ctrl button{font-family:inherit;font-size:12px;padding:8px 14px;border-radius:9px;
+border:1px solid var(--line);background:#0e1828;color:var(--mut);cursor:pointer;transition:.2s}
+.ctrl button:hover{color:#fff;border-color:#2c4c76}
+.ctrl button.primary{background:linear-gradient(135deg,#0f3a58,#0d2740);color:#dff3ff;
+border-color:var(--acc);box-shadow:0 0 0 1px rgba(34,211,238,.2)}
+.cnt{margin-left:auto;font-size:11.5px;color:var(--mut);font-family:ui-monospace,Consolas,monospace}
+
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rv{animation:rise .45s ease both}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;padding:4px 9px;border-radius:7px;
+background:#132339;border:1px solid #223a5c;color:#c9dcf5;cursor:pointer;
+transition:.2s}
+.chip:hover{border-color:#2f6f8f;color:#dff3ff;background:#0f2b3d;transform:translateY(-1px)}
+.chip.sel{border-color:var(--acc);color:#dff3ff;background:#0f2b3d;
+box-shadow:0 0 0 1px rgba(34,211,238,.28)}
+.chip::after{content:"+";font-size:9px;margin-left:6px;opacity:.5;display:inline-block}
+.chip.sel::after{content:"×";opacity:1;color:var(--acc)}
+.chip.usrdef{border-style:dotted}
+
+pre{margin:0;font-family:ui-monospace,Consolas,monospace;font-size:11px;line-height:1.75;
+color:#c9dcf5;white-space:pre-wrap;word-break:break-word}
+.cmd{color:var(--acc)} .ok{color:var(--ok)} .mut{color:var(--mut)} .wr{color:var(--warn)}
+
+.zone{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;transition:.35s}
+.z-priv{border-left:3px solid #ef4444}
+.z-pub{border-left:3px solid #34d399}
+.z-bd{border-left:3px solid #fbbf24}
+.zh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.zh b{font-size:14px}
+.zh span{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);
+background:#132339;border:1px solid #223a5c;padding:3px 8px;border-radius:6px}
+.zdesc{font-size:11.5px;color:var(--mut);line-height:1.6;margin:0 0 12px;
+padding-bottom:11px;border-bottom:1px dashed #12203a}
+.zsub{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+
+.pop{background:#0f1a2b;border:1px solid #26507a;border-radius:10px;padding:12px;margin-top:12px;
+animation:rise .28s ease both;position:relative}
+.pop::before{content:"";position:absolute;top:-6px;left:24px;width:10px;height:10px;
+background:#0f1a2b;border-left:1px solid #26507a;border-top:1px solid #26507a;transform:rotate(45deg)}
+.pophead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:7px}
+.pophead b{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--acc);
+word-break:break-all}
+.popclose{background:none;border:none;color:var(--mut);cursor:pointer;font-size:15px;
+line-height:1;padding:2px 5px;border-radius:5px;transition:.2s;flex:0 0 auto}
+.popclose:hover{color:#fff;background:#16253a}
+.popdesc{font-size:11.5px;color:#c9dcf5;line-height:1.65;margin:0 0 11px}
+.popgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px}
+.popitem{background:#132339;border:1px solid #223a5c;border-radius:7px;padding:6px 9px}
+.popitem small{display:block;font-size:8px;letter-spacing:.08em;text-transform:uppercase;
+color:var(--mut);margin-bottom:2px}
+.popitem span{font-family:ui-monospace,Consolas,monospace;font-size:10px;color:#dff3ff;
+word-break:break-all}
+.poptag{display:inline-block;font-size:8px;letter-spacing:.06em;text-transform:uppercase;
+padding:2px 7px;border-radius:5px;margin-top:10px}
+.poptag.arq{color:var(--acc);background:#0f2b3d;border:1px solid #1c4a63}
+.poptag.ig{color:var(--ok);background:#07160f;border:1px solid #1c5c4a}
+.poptag.usr{color:var(--warn);background:#241a06;border:1px solid #5c4410}
+
+.hosts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.hostcard{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px}
+.hostcard.priv{border-left:3px solid #ef4444}
+.hostcard.pub{border-left:3px solid #34d399}
+.hosthead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+margin-bottom:9px;flex-wrap:wrap}
+.hosthead b{font-size:12.5px}
+.hosthead span{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);
+background:#132339;border:1px solid #223a5c;padding:2px 7px;border-radius:5px}
+.hostrows{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.hrow{display:flex;justify-content:space-between;gap:10px;
+font-family:ui-monospace,Consolas,monospace;font-size:10px;padding:4px 0;
+border-bottom:1px dashed #12203a}
+.hrow small{color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-size:8px}
+.hrow span{color:var(--acc);word-break:break-all;text-align:right}
+.rulebox{background:#0f2b3d;border:1px solid #1c4a63;border-radius:10px;padding:11px 12px;margin-bottom:12px}
+.rulebox b{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.rulebox p{margin:5px 0 0;font-size:11px;line-height:1.6;color:#c9dcf5}
+.dnschain{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:10px;
+font-family:ui-monospace,Consolas,monospace;color:var(--mut);margin-bottom:4px}
+.dnschain b{color:#dff3ff;background:#132339;border:1px solid #223a5c;padding:4px 9px;
+border-radius:6px;font-weight:400}
+.dnschain i{color:var(--acc);font-style:normal}
+
+.certgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:10px}
+.certcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px;
+cursor:pointer;transition:.25s}
+.certcard:hover{border-color:#2c4c76;background:#12233a}
+.certcard.on{border-color:var(--acc);background:#0f2b3d;box-shadow:0 0 0 1px rgba(34,211,238,.2)}
+.certcard b{display:block;font-family:ui-monospace,Consolas,monospace;font-size:11px;
+color:var(--acc);word-break:break-all}
+.certcard small{display:block;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;
+color:var(--mut);margin-top:3px}
+.certcard .tag{display:inline-block;font-size:8px;padding:2px 6px;border-radius:5px;margin-top:7px}
+.certcard .tag.pub{color:var(--ok);background:#07160f;border:1px solid #1c5c4a}
+.certcard .tag.priv{color:var(--warn);background:#241a06;border:1px solid #5c4410}
+.certdesc{background:#0f1a2b;border:1px solid #26507a;border-radius:10px;padding:11px;
+font-size:11px;line-height:1.65;color:#c9dcf5;margin-bottom:12px}
+
+.dirmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin-bottom:10px}
+.dcard{background:#132339;border:1px solid #223a5c;border-radius:8px;padding:7px 9px;
+cursor:pointer;transition:.2s}
+.dcard:hover{border-color:#2f6f8f;background:#0f2b3d}
+.dcard.on{border-color:var(--acc);background:#0f2b3d;box-shadow:0 0 0 1px rgba(34,211,238,.24)}
+.dcard b{display:block;font-family:ui-monospace,Consolas,monospace;font-size:9.5px;
+color:#dff3ff;word-break:break-all;line-height:1.3}
+.dcard small{display:block;font-size:8px;letter-spacing:.05em;text-transform:uppercase;
+color:var(--mut);margin-top:3px}
+.dcard .n{display:inline-block;font-size:8px;padding:1px 5px;border-radius:4px;margin-top:4px}
+.dcard .n.two{color:var(--acc);background:#0f2b3d;border:1px solid #1c4a63}
+.dcard .n.three{color:var(--ok);background:#07160f;border:1px solid #1c5c4a}
+.dcard .n.one{color:var(--warn);background:#241a06;border:1px solid #5c4410}
+.dirpanel{background:#0f1a2b;border:1px solid #26507a;border-radius:10px;padding:11px}
+.dirpanel h5{margin:0 0 8px;font-size:11px;font-family:ui-monospace,Consolas,monospace;color:var(--acc)}
+.files{display:flex;flex-direction:column;gap:5px}
+.filerow{display:flex;align-items:center;gap:8px;font-family:ui-monospace,Consolas,monospace;
+font-size:10.5px;padding:5px 9px;border-radius:6px;background:#132339;
+border:1px solid #223a5c;color:#c9dcf5}
+.filerow .dot{width:6px;height:6px;border-radius:50%;flex:0 0 6px}
+.filerow .dot.crt{background:var(--ok)}
+.filerow .dot.key{background:var(--warn)}
+.filerow .dot.ca{background:var(--acc)}
+
+.tls{display:flex;flex-direction:column;gap:7px}
+.tlsrow{display:flex;align-items:flex-start;gap:10px;background:var(--panel);
+border:1px solid var(--line);border-radius:9px;padding:9px 11px;transition:.3s;
+opacity:.3;transform:translateX(-6px);cursor:pointer}
+.tlsrow:hover{opacity:.6}
+.tlsrow.on{opacity:1;transform:none;border-color:#26507a;background:#0f2b3d}
+.tlsn{width:18px;height:18px;flex:0 0 18px;border-radius:50%;display:grid;place-items:center;
+font-size:9px;font-weight:700;background:#16253a;border:1px solid var(--line);color:var(--mut)}
+.tlsrow.on .tlsn{background:var(--acc);color:#04222b;border-color:var(--acc)}
+.tlsx{flex:1}
+.tlsx b{display:block;font-size:11px;color:#dff3ff;font-weight:500}
+.tlsx small{display:block;color:var(--mut);font-size:9.5px;margin-top:2px;line-height:1.5}
+
+.envsel{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.envlab{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-right:2px}
+.envbtn{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;padding:4px 11px;border-radius:7px;
+border:1px solid var(--line);background:#0e1828;color:var(--mut);cursor:pointer;transition:.2s}
+.envbtn:hover{color:#fff;border-color:#2c4c76}
+.envbtn.on{background:#0f2b3d;border-color:var(--acc);color:var(--acc);
+box-shadow:0 0 0 1px rgba(34,211,238,.2)}
+
+.portsum{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:var(--mut);
+margin-bottom:10px;font-family:ui-monospace,Consolas,monospace}
+.portsum b{color:var(--acc);font-weight:600}
+
+.ptwrap{overflow:auto;max-height:320px;border:1px solid var(--line);border-radius:9px}
+.pt{width:100%;border-collapse:collapse;font-family:ui-monospace,Consolas,monospace;font-size:9.5px}
+.pt th{position:sticky;top:0;background:#0f2b3d;color:var(--mut);font-weight:400;font-size:8px;
+letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:6px 8px;
+white-space:nowrap;z-index:2}
+.pt th.hl{color:var(--acc);background:#123a4e}
+.pt td{padding:5px 8px;border-bottom:1px solid #0e1a2b;color:#c9dcf5;white-space:nowrap}
+.pt td.var{color:var(--acc)}
+.pt td.num{text-align:right;color:var(--mut)}
+.pt td.num.hl{color:#dff3ff;background:#0f2b3d}
+.pt td.sv{font-size:8.5px;text-transform:uppercase;letter-spacing:.06em}
+.pt td.sv.p{color:#f0a0a0}
+.pt td.sv.u{color:#7fd8b0}
+.pt tr.prow{cursor:pointer;transition:.15s}
+.pt tr.prow:hover td{background:#12233a}
+.pt tr.prow.sel td{background:#0f2b3d}
+
+/* ---- Acto 3 · portal de descargas ---- */
+.dlwrap{background:#f0f2f5;border:1px solid var(--line);border-radius:11px;overflow:hidden;
+box-shadow:0 20px 50px -35px #000}
+.dlbar{display:flex;align-items:center;gap:6px;padding:8px 11px;background:#e8eaed;
+border-bottom:1px solid #d5d8dc}
+.dlbar span{width:8px;height:8px;border-radius:50%;background:#c2c7cd}
+.dlbar em{margin-left:8px;font-style:normal;font-size:10.5px;color:#5f6368;
+font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+.dlhead{background:#0d2c4a;padding:18px 20px;display:flex;align-items:center;gap:10px}
+.dllogo{font-size:27px;font-weight:700;color:#fff;letter-spacing:-1.2px;line-height:1}
+.dlsub{font-size:9px;color:#8fb4d4;letter-spacing:.16em;text-transform:uppercase;margin-left:4px}
+.dllang{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:9px 20px;
+background:#f7f8fa;border-bottom:1px solid #e2e5e9;font-size:11px;color:#5f6368}
+.dlsel{border:1px solid #c9ced6;border-radius:4px;padding:3px 8px;background:#fff;
+color:#202124;font-size:11px;font-family:inherit}
+.dlform{padding:28px 20px 32px;display:flex;flex-direction:column;gap:13px;
+align-items:center;background:#fff}
+.dlrow{display:flex;align-items:center;gap:12px;width:100%;max-width:430px}
+.dlrow label{width:92px;text-align:right;font-size:12px;color:#5f6368;flex:0 0 92px}
+.dlinput{flex:1;border:1px solid #c9ced6;border-radius:4px;padding:7px 10px;font-size:12px;
+background:#fff;color:#202124;font-family:inherit;min-width:0}
+.dlinput.pw{background:#e8f0fe;letter-spacing:3px}
+.dlbtn{margin-top:8px;margin-left:104px;background:#f1f3f4;border:1px solid #c9ced6;
+border-radius:4px;padding:7px 26px;font-size:12px;color:#202124;cursor:pointer;
+transition:.25s;font-family:inherit;align-self:flex-start}
+.dlbtn:hover{background:#e8eaed}
+.dlmsg{font-size:10.5px;color:#5f6368;margin-top:2px;text-align:center;line-height:1.6}
+
+.dltools{display:flex;justify-content:flex-end;align-items:center;gap:12px;
+padding:8px 20px;background:#f7f8fa;border-bottom:1px solid #e2e5e9}
+.dltools i{font-style:normal;font-size:17px;line-height:1;cursor:pointer;transition:.2s}
+.dltools .ref{color:#1a9c4a}
+.dltools .pow{color:#c0392b}
+.dltools i:hover{opacity:.65}
+.dlsearch{padding:10px 20px;background:#fff}
+.dlsearch input{width:100%;border:1px solid #c9ced6;border-radius:3px;padding:6px 9px;
+font-size:11.5px;background:#fff;color:#202124;font-family:inherit}
+.dlcrumb{font-size:10.5px;color:#5f6368;padding:6px 20px;background:#f7f8fa;
+border-top:1px solid #e2e5e9;border-bottom:1px solid #e2e5e9}
+.dlcrumb b{color:#202124;font-weight:600}
+.dltable{width:100%;border-collapse:collapse;font-size:11.5px;background:#fff}
+.dltable th{text-align:left;padding:7px 20px;background:#f0f2f5;color:#202124;
+font-weight:600;font-size:11px;border-bottom:1px solid #d5d8dc;white-space:nowrap}
+.dltable th:first-child{width:44%}
+.dltable th:nth-child(2){width:20%}
+.dltable th:nth-child(3){width:16%}
+.dltable td{padding:6px 20px;color:#202124;border-bottom:1px solid #eef0f2;
+font-size:11.5px;white-space:nowrap}
+.dltable tr:hover td{background:#f7f9fc}
+.dltable tr.clickable{cursor:pointer}
+.dltable tr.clickable:hover td{background:#e8f0fe}
+.dltable .nm{display:flex;align-items:center;gap:8px}
+.folder{position:relative;width:14px;height:10px;flex:0 0 14px;border-radius:2px;
+background:#e8b93c;box-shadow:inset 0 0 0 1px #c99f2c}
+.folder::before{content:"";position:absolute;top:-3px;left:1px;width:6px;height:4px;
+background:#e8b93c;border-radius:2px 2px 0 0;box-shadow:inset 0 0 0 1px #c99f2c}
+.folder.up{background:#9fb6d4;box-shadow:inset 0 0 0 1px #7f96b4}
+.folder.up::before{background:#9fb6d4;box-shadow:inset 0 0 0 1px #7f96b4}
+.fdoc{width:12px;height:14px;flex:0 0 12px;border-radius:2px;background:#fff;
+box-shadow:inset 0 0 0 1px #b6bcc4;position:relative}
+.fdoc.zip{background:#e8f0fe;box-shadow:inset 0 0 0 1px #7ba7d7}
+.fdoc.yml{background:#e6f4ea;box-shadow:inset 0 0 0 1px #6fa87f}
+.fdoc.env{background:#fef7e0;box-shadow:inset 0 0 0 1px #c9a227}
+
+.dlpath{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:10.5px;
+font-family:ui-monospace,Consolas,monospace;color:var(--mut);margin-bottom:11px}
+.dlpath b{color:#dff3ff;background:#132339;border:1px solid #223a5c;padding:4px 9px;
+border-radius:6px;font-weight:400}
+.dlpath i{color:var(--acc);font-style:normal}
+.dlpath .end{color:var(--acc);border-color:#1c4a63;background:#0f2b3d}
+
+.flist2{display:flex;flex-direction:column;gap:4px;max-height:340px;overflow:auto;
+border:1px solid var(--line);border-radius:9px;padding:8px;background:#0b1422}
+.frow2{display:flex;align-items:center;gap:9px;font-family:ui-monospace,Consolas,monospace;
+font-size:10.5px;padding:5px 9px;border-radius:6px;background:#132339;
+border:1px solid #223a5c;color:#c9dcf5}
+.frow2 .fi{width:12px;height:12px;flex:0 0 12px;border-radius:2px}
+.frow2 .fi.zip{background:#3b82f6}
+.frow2 .fi.cfg{background:#fbbf24}
+.frow2 .fn{flex:1;word-break:break-all}
+.frow2 .fsz{font-size:9px;color:var(--mut);flex:0 0 auto;min-width:52px;text-align:right}
+.frow2 .fs{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;flex:0 0 auto}
+.frow2 .fs.p{color:#f0a0a0}
+.frow2 .fs.u{color:#7fd8b0}
+.frow2 .fs.h{color:var(--warn)}
+.frow2.cfgrow{background:#1a1608;border-color:#5c4410}
+.frow2.cfgrow .fn{color:#fbbf24}
+
+.ftp{display:grid;grid-template-columns:200px 1fr;gap:10px}
+.ftree{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+.frow{display:flex;align-items:center;gap:7px;padding:4px 6px;border-radius:6px;color:var(--mut);
+font-family:ui-monospace,Consolas,monospace;font-size:10.5px}
+.frow.on{background:#0f2b3d;color:#dff3ff}
+.flist{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;
+display:flex;flex-direction:column;gap:5px;max-height:310px;overflow:auto}
+.fitem{display:flex;justify-content:space-between;gap:10px;font-family:ui-monospace,Consolas,monospace;
+font-size:10.5px;padding:5px 9px;border-radius:7px;background:#132339;border:1px solid #223a5c;color:#c9dcf5}
+.fitem small{color:var(--mut);white-space:nowrap}
+
+.trees{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px}
+.tbox h4{margin:0 0 8px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+
+.envs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.envbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px}
+.envbox h4{margin:0 0 4px;font-size:11px;color:var(--acc);font-family:ui-monospace,Consolas,monospace}
+.envbox .path{font-size:10px;color:var(--mut);margin-bottom:8px;font-family:ui-monospace,Consolas,monospace}
+.vrow{display:flex;justify-content:space-between;gap:8px;font-family:ui-monospace,Consolas,monospace;
+font-size:10.5px;padding:4px 0;border-bottom:1px dashed #12203a}
+.vrow span:last-child{color:var(--mut)}
+
+.psgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.psbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;
+transition:.35s;opacity:.55}
+.psbox.hi{opacity:1;border-color:var(--acc);box-shadow:0 0 0 1px rgba(34,211,238,.22)}
+.psbox h4{margin:0 0 7px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.psrow{display:flex;font-size:11px;padding:5px 0;border-bottom:1px dashed #12203a}
+.psrow .n{flex:1;color:#dff3ff;font-family:ui-monospace,Consolas,monospace}
+.psrow .s{width:105px;color:var(--ok);font-family:ui-monospace,Consolas,monospace;text-align:right}
+
+.enttabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.etab{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;padding:6px 12px;
+border-radius:8px;border:1px solid var(--line);background:#0e1828;color:var(--mut);
+cursor:pointer;transition:.22s}
+.etab:hover{color:#fff;border-color:#2c4c76}
+.etab.on{background:#0f2b3d;border-color:var(--acc);color:var(--acc);
+box-shadow:0 0 0 1px rgba(34,211,238,.2)}
+.etab.doc::after{content:" ●";color:var(--ok);font-size:8px;vertical-align:middle}
+.ent{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.enth{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;
+background:#0f2b3d;gap:8px;flex-wrap:wrap}
+.enth b{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--acc)}
+.enth span{font-size:8.5px;letter-spacing:.08em;text-transform:uppercase}
+.enth span.d{color:var(--ok)} .enth span.u{color:var(--acc)}
+.entnote{font-size:9.5px;padding:8px 11px;line-height:1.55;color:var(--mut);
+border-top:1px solid #12203a}
+.tscroll{overflow-x:auto}
+.tb{width:100%;border-collapse:collapse;font-family:ui-monospace,Consolas,monospace;font-size:9.5px}
+.tb th{text-align:left;padding:6px 9px;color:var(--mut);font-weight:400;font-size:8px;
+letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid #12203a;white-space:nowrap}
+.tb td{padding:6px 9px;border-bottom:1px solid #0e1a2b;color:#c9dcf5;white-space:nowrap}
+.tb td.w{white-space:normal;word-break:break-all;min-width:150px}
+.tb tr:last-child td{border-bottom:none}
+.tb td.k{color:var(--acc)}
+.tb td.ip{color:var(--warn)}
+.tb td.fix{color:var(--ok)}
+.tb td.fix::after{content:" ●";font-size:7px;vertical-align:middle}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:9.5px;color:var(--mut);
+margin-top:10px;font-family:ui-monospace,Consolas,monospace}
+.legend i{font-style:normal}
+.legend .ok{color:var(--ok)}
+.links{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.lk{font-size:10px;font-family:ui-monospace,Consolas,monospace;background:#0f2b3d;
+border:1px solid #1c4a63;color:#9fd8e8;padding:5px 9px;border-radius:7px}
+.lk b{color:var(--acc)}
+
+.idgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.idc{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px;
+text-align:center;transition:.3s;opacity:.35;transform:translateY(4px);cursor:pointer}
+.idc:hover{opacity:.8;border-color:#2c4c76}
+.idc.on{opacity:1;transform:none;border-color:var(--acc);background:#0f2b3d;
+box-shadow:0 0 0 1px rgba(34,211,238,.18)}
+.idc b{display:block;font-family:ui-monospace,Consolas,monospace;color:var(--acc);font-size:13px}
+.idc small{display:block;color:var(--mut);font-size:9.5px;margin-top:2px;line-height:1.3}
+
+.browser{background:#0d1828;border:1px solid var(--line);border-radius:11px;
+overflow:hidden;margin-bottom:12px;transition:.4s}
+.browser.done{border-color:var(--ok);box-shadow:0 0 0 1px rgba(52,211,153,.25)}
+.bbr{display:flex;align-items:center;gap:6px;padding:8px 11px;background:#0f2b3d;
+border-bottom:1px solid var(--line)}
+.bbr span{width:8px;height:8px;border-radius:50%;background:#2b4468}
+.bbr em{margin-left:8px;font-style:normal;font-size:10.5px;color:var(--acc);
+font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+.bbody{padding:16px;display:flex;align-items:center;justify-content:center;
+min-height:78px;transition:.4s}
+.bbody.done{background:#07160f}
+.login{text-align:center}
+.login b{display:block;font-size:13.5px;color:#dff3ff;letter-spacing:.05em}
+.login small{display:block;font-size:9px;color:var(--mut);margin-top:4px;
+letter-spacing:.1em;text-transform:uppercase}
+.bbody.done .login b{color:var(--ok)}
+
+/* ---- Acto 11 · pantalla de login Smartflex ---- */
+.sfstage{position:relative;border-radius:11px;overflow:hidden;border:1px solid var(--line);
+background:linear-gradient(125deg,#152a44 0%,#26496e 35%,#4a7ba8 65%,#8fb4d4 100%);
+min-height:360px;display:flex;align-items:center;justify-content:center;padding:26px}
+.sfstage::before{content:"";position:absolute;inset:0;
+background:
+  repeating-linear-gradient(112deg,rgba(255,255,255,.06) 0 2px,transparent 2px 26px),
+  radial-gradient(520px 260px at 78% 18%,rgba(160,210,255,.35),transparent),
+  radial-gradient(420px 220px at 12% 88%,rgba(255,190,120,.18),transparent);
+filter:blur(.5px)}
+.sfcard{position:relative;background:#fff;border-radius:6px;width:100%;max-width:318px;
+padding:26px 26px 20px;box-shadow:0 22px 46px -18px rgba(0,0,0,.6);color:#2b3a4a;
+animation:rise .4s ease both}
+.sflogo{text-align:center;margin-bottom:20px;line-height:1}
+.sflogo b{font-size:29px;font-weight:600;letter-spacing:-1.4px;color:#123a63}
+.sflogo i{font-style:normal;color:#f5a623;font-size:15px;vertical-align:super;margin-left:1px}
+.sftitle{font-size:14.5px;color:#0b6bcb;font-weight:600;margin-bottom:16px}
+.sffield{margin-bottom:14px;position:relative}
+.sffield label{display:block;font-size:10.5px;color:#5a6b7c;margin-bottom:5px}
+.sffield label b{color:#e05a5a;font-weight:600}
+.sfinput{width:100%;border:none;border-bottom:1px solid #c8d2dc;padding:6px 24px 6px 0;
+font-size:12.5px;color:#2b3a4a;background:transparent;font-family:inherit}
+.sfinput:focus{outline:none;border-bottom-color:#0b6bcb}
+.sficon{position:absolute;right:2px;bottom:7px;font-size:11px;color:#9aa9b8;line-height:1}
+.sfbtn{width:100%;background:#0b6bcb;color:#fff;border:none;border-radius:4px;padding:9px;
+font-size:12.5px;font-weight:600;cursor:pointer;margin-top:12px;transition:.2s;
+font-family:inherit}
+.sfbtn:hover{background:#0956a4}
+.sfforgot{display:block;text-align:center;font-size:10.5px;color:#0b6bcb;margin-top:14px;
+cursor:pointer}
+.sfforgot:hover{text-decoration:underline}
+
+.sfapp{background:#0d1828;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.sfappbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+padding:9px 13px;background:#0f2b3d;border-bottom:1px solid var(--line)}
+.sfappbar b{font-size:12px;color:#dff3ff}
+.sfappbar span{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.sfappbody{padding:14px}
+.sfmenu{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.sfmi{font-size:10px;padding:5px 11px;border-radius:7px;border:1px solid var(--line);
+background:#0e1828;color:var(--mut);cursor:pointer;transition:.2s;font-family:inherit}
+.sfmi:hover{color:#fff;border-color:#2c4c76}
+.sfmi.on{background:#0f2b3d;border-color:var(--acc);color:var(--acc);
+box-shadow:0 0 0 1px rgba(34,211,238,.2)}
+
+.steps{display:flex;flex-direction:column;gap:7px}
+.st{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);
+border-radius:9px;padding:8px 11px;transition:.35s;opacity:.28;transform:translateX(-6px);
+cursor:pointer}
+.st:hover{opacity:.6}
+.st.on{opacity:1;transform:none;border-color:#26507a;background:#0f2b3d}
+.st.ok{opacity:1;transform:none;border-color:#1c5c4a;background:#07160f}
+.stn{width:18px;height:18px;flex:0 0 18px;border-radius:50%;display:grid;place-items:center;
+font-size:9px;font-weight:700;background:#16253a;border:1px solid var(--line);color:var(--mut)}
+.st.on .stn{background:var(--acc);color:#04222b;border-color:var(--acc)}
+.st.ok .stn{background:var(--ok);color:#04241a;border-color:var(--ok)}
+.stx{flex:1}
+.stx b{display:block;font-size:11px;color:#dff3ff;font-weight:500}
+.stx small{display:block;color:var(--mut);font-size:9.5px;margin-top:1px;
+font-family:ui-monospace,Consolas,monospace}
+
+body.pres .gapnote,body.pres details.det{display:none}
+body.pres .desc{font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Storyboard animado · Despliegue Smartflex 8.59</h1>
+  <p class="sub">11 actos sobre IG_21 · Verde = documentado · Ámbar = parcial · Rojo = no documentado</p>
+
+  <div class="topbar">
+    <div class="prog"><i id="progBar"></i></div>
+    <button class="mode" id="modeBtn">◻ Modo presentación</button>
+  </div>
+
+  <div class="layout">
+    <aside class="rail" id="rail"></aside>
+    <main class="stage">
+      <span class="badge" id="badge"></span>
+      <h2 id="actTitle"></h2>
+      <p class="desc" id="actDesc"></p>
+      <div class="substeps" id="substeps"></div>
+      <div class="canvas" id="canvas"></div>
+      
+      <div class="gapnote" id="gapNote"></div>
+      <div class="ctrl">
+        <button id="prev">← Anterior</button>
+        <button id="play" class="primary">▶ Reproducir</button>
+        <button id="next">Siguiente →</button>
+        <span class="cnt" id="counter"></span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+const canvas=document.getElementById('canvas'),rail=document.getElementById('rail'),
+badge=document.getElementById('badge'),actTitle=document.getElementById('actTitle'),
+actDesc=document.getElementById('actDesc'),gapNote=document.getElementById('gapNote'),
+counter=document.getElementById('counter'),playBtn=document.getElementById('play'),
+substeps=document.getElementById('substeps'),detBox=document.getElementById('detBox'),
+detBody=document.getElementById('detBody'),progBar=document.getElementById('progBar');
+
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;}
+function rv(node,i,ms){node.style.animationDelay=(i*(ms||80))+'ms';return node;}
+
+function mkTable(head,rows,cls){
+  const wrap=el('div','tscroll');
+  const t=document.createElement('table');t.className='tb';
+  const thead=document.createElement('thead');
+  const trh=document.createElement('tr');
+  head.forEach(h=>{const th=document.createElement('th');th.textContent=h;trh.appendChild(th);});
+  thead.appendChild(trh);t.appendChild(thead);
+  const tb=document.createElement('tbody');
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    r.forEach((c,i)=>{
+      const td=document.createElement('td');
+      const k=(i===0)?'k':'';
+      td.className=(cls&&cls[i]?cls[i]+' '+k:k).trim();
+      td.textContent=c;
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);wrap.appendChild(t);
+  return wrap;
+}
+
+function tbl(head,rows,cls){
+  let s='<div class="tscroll"><table class="tb"><thead><tr>';
+  head.forEach(h=>s+='<th>'+h+'</th>');s+='</tr></thead><tbody>';
+  rows.forEach(r=>{s+='<tr>';r.forEach((c,i)=>{
+    const k=(i===0)?'k':'';
+    s+='<td class="'+((cls&&cls[i]?cls[i]+' '+k:k)||'').trim()+'">'+c+'</td>';
+  });s+='</tr>';});
+  return s+'</tbody></table></div>';
+}
+
+/* ============ 1 · ARQUITECTURA ============ */
+const CONTENEDORES={
+  priv:[
+    {c:'cache',s:'Caché',src:'arq',
+     d:'Mediante un gestor de base de datos en memoria se mantiene la información de sesión y los datos de acceso frecuente.',
+     img:'openintl_cache.zip',cert:'01_Cache'},
+    {c:'queuesapp',s:'Colas de aplicación',src:'arq',
+     d:'Repositorio de mensajes para los diferentes componentes de Smartflex. La comunicación segura se establece mediante el protocolo TLS 1.2 para las interacciones entrantes y salientes con otros sistemas, así como entre los diversos componentes del sistema.',
+     img:'openintl_queuesapp.zip',cert:'02_QueuesApp'},
+    {c:'application',s:'Aplicación',src:'arq',
+     d:'Ejecuta la lógica de negocio de la plataforma y es responsable de la gestión del acceso a los recursos. También actúa como el back end para las solicitudes de los usuarios. Aloja características como la pasarela de archivos, el motor de Workflow y el Framework.',
+     img:'openintl_application.zip',cert:'03_Application'},
+    {c:'searchengine',s:'Búsqueda',src:'arq',
+     d:'Acelera los procesos de búsqueda de información gracias a la organización eficiente de los documentos.',
+     img:'openintl_searchengine.zip',cert:'04_SearchEngine'},
+    {c:'logscollectorpriv',s:'Recolector de logs',src:'ig',
+     d:'Envía los logs de todos los servicios al Administrador de Logs definido por el operador. Mantiene la trazabilidad de los logs enviados y reenvía los que quedan pendientes en caso de caída. Se levanta en cada nodo.',
+     img:'openintl_logscollectorpriv.zip',cert:'05_LogsCollectorPri'},
+    {c:'queuesint',s:'Colas de integración',src:'arq',
+     d:'Repositorio de mensajes para los diferentes componentes de Smartflex. La comunicación segura se establece mediante el protocolo TLS 1.2 para las interacciones entrantes y salientes con otros sistemas, así como entre los diversos componentes del sistema.',
+     img:'openintl_queuesint.zip',cert:'06_QueuesInt'},
+    {c:'dashboardcache',s:'Caché de tableros inteligentes',src:'usr',
+     d:'Servicio caché de tableros inteligentes. Cuenta con puerto de acceso, puerto de métricas, certificado, llave del certificado y subred Docker propios, además de límites de CPU y memoria configurables. La dirección del nodo de caché se declara como IP y puerto (ejemplo: 172.26.28.8:6379).',
+     img:'openintl_dashboardcache.zip',cert:'07_DashboardCache'},
+    {c:'dashboarddb',s:'Base de datos de tableros inteligentes',src:'usr',
+     d:'Servicio de base de datos de tableros inteligentes. No hay descripción funcional adicional en el material disponible. Su componente administrador utiliza una imagen propia (openintl_dashboarddbmanager.zip), que pertenece al alcance de alta disponibilidad, excluido de esta capacitación.',
+     img:'openintl_dashboarddb.zip',cert:'08_DashboardDB'},
+    {c:'dashboard',s:'Tableros inteligentes',src:'arq',
+     d:'Responsable de gestionar solicitudes de aplicaciones tipo tablero de control. Se encarga de proveer las fuentes de datos, así como de la construcción de los tableros.',
+     img:'openintl_dashboard.zip',cert:'09_Dashboard'}
+  ],
+  pub:[
+    {c:'portal',s:'Portal de autogestión',src:'arq',
+     d:'Recibe todas las solicitudes del Portal de autogestión y es responsable de gestionarlas con el servicio de aplicación.',
+     img:'openintl_portal.zip',cert:'10_Portal'},
+    {c:'ordersmanagement',s:'Gestión de órdenes',src:'arq',
+     d:'Controlador para solicitudes procedentes de la aplicación de gestión para fuerza de trabajo. Es responsable de establecer sesiones seguras con clientes móviles y mediar solicitudes al servicio de la aplicación.',
+     img:'openintl_ordersmanagement.zip',cert:'11_OrdersMgt'},
+    {c:'integration',s:'Integración',src:'arq',
+     d:'Proporciona un entorno para el despliegue de la API REST/SOAP, además de brindar soporte a patrones de integración empresarial. Las integraciones son bidireccionales, desde Smartflex hasta sistemas externos y viceversa. Actúa como un único punto de entrada para que los sistemas clientes accedan a múltiples servicios de backend, al tiempo que proporciona autenticación, transformación de solicitudes y respuestas, y monitoreo. Soporta además integraciones bidireccionales mediante archivos de texto con codificación UTF-8.',
+     img:'openintl_integration.zip',cert:'12_Integration'},
+    {c:'chat',s:'Chat',src:'arq',
+     d:'Proporciona un canal de comunicación bidireccional entre los usuarios del portal de autogestión y los representantes de servicio al cliente.',
+     img:'openintl_chat.zip',cert:'13_Chat'},
+    {c:'notifications',s:'Notificaciones',src:'arq',
+     d:'Habilita un canal de comunicación con clientes web para la transmisión de mensajes de notificación.',
+     img:'openintl_notifications.zip',cert:'14_Notifications'},
+    {c:'logscollectorpub',s:'Recolector de logs',src:'ig',
+     d:'Envía los logs de todos los servicios al Administrador de Logs definido por el operador. Mantiene la trazabilidad de los logs enviados y reenvía los que quedan pendientes en caso de caída. Se levanta en cada nodo.',
+     img:'openintl_logscollectorpub.zip',cert:'15_LogsCollectorPub'}
+  ],
+  bd:[
+    {c:'Data Base (Oracle)',s:'Servicio de base de datos',src:'arq',
+     d:'El sistema de gestión de bases de datos de Oracle proporciona almacenamiento persistente a Smartflex.',
+     img:'—',cert:'—'}
+  ]
+};
+
+const ZONAS=[
+  {k:'priv',t:'Servidor privado',z:'9 contenedores',
+   desc:'Aloja los servicios que no requieren estar expuestos a internet.'},
+  {k:'pub',t:'Servidor público',z:'6 contenedores',
+   desc:'Aloja los servicios que sí requieren estar expuestos a internet: portal de autogestión, gestión de órdenes, integración, chat, notificaciones y recolector de logs.'},
+  {k:'bd',t:'Servidor de base de datos',z:'Oracle',
+   desc:'Servidor dedicado al motor de base de datos Oracle. No aloja contenedores de servicio de Smartflex.'}
+];
+
+const SRC={
+  arq:{cls:'arq',txt:'documento de arquitectura tecnológica'},
+  ig:{cls:'ig',txt:'IG_21 · apartado 7'},
+  usr:{cls:'usr',txt:'definición del usuario · descripción mínima'},
+  gap:{cls:'usr',txt:'sin descripción en las fuentes'}
+};
+
+function buildPop(item,z,onClose){
+  const p=el('div','pop');
+  const hd=el('div','pophead');
+  hd.appendChild(el('b',null,item.c));
+  const x=el('button','popclose','✕');
+  x.type='button';x.title='Cerrar';
+  x.addEventListener('click',onClose);
+  hd.appendChild(x);
+  p.appendChild(hd);
+  p.appendChild(el('p','popdesc',item.d));
+  const g=el('div','popgrid');
+  [['Servicio',item.s],['Servidor',z.t],['Imagen',item.img],['Certificado',item.cert]]
+    .forEach(r=>{
+      const it=el('div','popitem');
+      it.appendChild(el('small',null,r[0]));
+      it.appendChild(el('span',null,r[1]));
+      g.appendChild(it);
+    });
+  p.appendChild(g);
+  const s=SRC[item.src];
+  p.appendChild(el('span','poptag '+s.cls,s.txt));
+  return p;
+}
+
+function rArq(c,sel){
+  const i=(sel===undefined)?0:sel;
+  const z=ZONAS[i];
+  const d=el('div','zone z-'+z.k+' rv');
+  d.appendChild(el('div','zh','<b>'+z.t+'</b><span>'+z.z+'</span>'));
+  d.appendChild(el('div','zdesc',z.desc));
+  d.appendChild(el('div','zsub','Contenedores · toca uno para ver su descripción'));
+  const cs=el('div','chips');
+  const pop=el('div');
+  const list=CONTENEDORES[z.k];
+  list.forEach((item,k)=>{
+    const b=el('button','chip rv'+(item.src==='usr'?' usrdef':''),item.c);
+    b.type='button';
+    b.addEventListener('click',()=>{
+      const wasSel=b.classList.contains('sel');
+      [...cs.children].forEach(n=>n.classList.remove('sel'));
+      pop.innerHTML='';
+      if(wasSel) return;
+      b.classList.add('sel');
+      pop.appendChild(buildPop(item,z,()=>{
+        b.classList.remove('sel');pop.innerHTML='';
+      }));
+    });
+    cs.appendChild(rv(b,k,65));
+  });
+  d.appendChild(cs);d.appendChild(pop);c.appendChild(d);
+}
+
+function dArq(){
+  const rows=[
+    ['1','cache','openintl_cache.zip','01_Cache','privado','arq'],
+    ['2','queuesapp','openintl_queuesapp.zip','02_QueuesApp','privado','arq'],
+    ['3','application','openintl_application.zip','03_Application','privado','arq'],
+    ['4','searchengine','openintl_searchengine.zip','04_SearchEngine','privado','arq'],
+    ['5','logscollectorpriv','openintl_logscollectorpriv.zip','05_LogsCollectorPri','privado','ig'],
+    ['6','queuesint','openintl_queuesint.zip','06_QueuesInt','privado','arq'],
+    ['7','dashboardcache','openintl_dashboardcache.zip','07_DashboardCache','privado','usr'],
+    ['8','dashboarddb','openintl_dashboarddb.zip','08_DashboardDB','privado','usr'],
+    ['9','dashboard','openintl_dashboard.zip','09_Dashboard','privado','arq'],
+    ['10','portal','openintl_portal.zip','10_Portal','público','arq'],
+    ['11','ordersmanagement','openintl_ordersmanagement.zip','11_OrdersMgt','público','arq'],
+    ['12','integration','openintl_integration.zip','12_Integration','público','arq'],
+    ['13','chat','openintl_chat.zip','13_Chat','público','arq'],
+    ['14','notifications','openintl_notifications.zip','14_Notifications','público','arq'],
+    ['15','logscollectorpub','openintl_logscollectorpub.zip','15_LogsCollectorPub','público','ig']
+  ];
+  const lab={arq:'arquitectura',ig:'IG_21 §7',usr:'definición usuario'};
+  detBody.innerHTML='<p style="margin:0 0 10px">Correspondencia entre contenedor, imagen, subdirectorio de certificado y fuente de la descripción. Son 15 contenedores: 9 privados y 6 públicos.</p>'
+    +tbl(['#','Contenedor','Imagen .zip','Subdirectorio','Servidor','Descripción'],rows.map(r=>{
+      const c=r.slice();c[5]=lab[r[5]];return c;
+    }));
+}
+
+/* ============ 2 · FQDN, ALIAS, CERTIFICADOS, TLS, SUBREDES Y PUERTOS ============ */
+const HOSTS=[
+  {k:'priv',t:'Servidor privado',fqdn:'servidorprivate.miempresa.com',
+   alias:'srv-privado.miempresa.com',ip:'10.0.1.20',
+   conts:[
+     {n:'cache',p:11318},{n:'queuesapp',p:11319},{n:'application',p:11320},
+     {n:'searchengine',p:11334},{n:'queuesint',p:11326},
+     {n:'dashboardcache',p:11342},{n:'dashboarddb',p:11341},{n:'dashboard',p:11340}
+   ]},
+  {k:'pub',t:'Servidor público',fqdn:'servidorpublic.miempresa.com',
+   alias:'srv-publico.miempresa.com',ip:'10.0.1.21',
+   conts:[
+     {n:'portal',p:11321},{n:'ordersmanagement',p:11322},
+     {n:'integration',p:11327},{n:'chat',p:11325},{n:'notifications',p:11332}
+   ]}
+];
+
+function buildUrlPop(h,ct,onClose){
+  const p=el('div','pop');
+  const hd=el('div','pophead');
+  hd.appendChild(el('b',null,ct.n));
+  const x=el('button','popclose','✕');
+  x.type='button';
+  x.addEventListener('click',onClose);
+  hd.appendChild(x);
+  p.appendChild(hd);
+  p.appendChild(el('p','popdesc',
+    'Los contenedores se llaman entre sí usando el alias del host más el puerto del contenedor destino, nunca por IP ni por el nombre interno de Docker.'));
+  const g=el('div','popgrid');
+  [['URL de acceso','https://'+h.fqdn+':'+ct.p],
+   ['Host',h.t],['IP del host',h.ip],['Puerto',String(ct.p)]].forEach(r=>{
+    const it=el('div','popitem');
+    it.appendChild(el('small',null,r[0]));
+    it.appendChild(el('span',null,r[1]));
+    g.appendChild(it);
+  });
+  p.appendChild(g);
+  p.appendChild(el('span','poptag usr','regla: nombre = host · puerto = contenedor'));
+  return p;
+}
+
+function rFqdn(c){
+  const g=el('div','hosts');
+  HOSTS.forEach((h,hi)=>{
+    const card=rv(el('div','hostcard '+h.k+' rv'),hi,120);
+    card.appendChild(el('div','hosthead','<b>'+h.t+'</b><span>IP estable '+h.ip+'</span>'));
+    const rows=el('div','hostrows');
+    rows.appendChild(el('div','hrow','<small>FQDN</small><span>'+h.fqdn+'</span>'));
+    rows.appendChild(el('div','hrow','<small>Alias</small><span>'+h.alias+'</span>'));
+    card.appendChild(rows);
+    const cs=el('div','chips');
+    const pop=el('div');
+    h.conts.forEach((ct,i)=>{
+      const b=el('button','chip rv',ct.n);
+      b.type='button';
+      b.addEventListener('click',()=>{
+        const was=b.classList.contains('sel');
+        [...cs.children].forEach(x=>x.classList.remove('sel'));
+        pop.innerHTML='';
+        if(was) return;
+        b.classList.add('sel');
+        pop.appendChild(buildUrlPop(h,ct,()=>{
+          b.classList.remove('sel');pop.innerHTML='';
+        }));
+      });
+      cs.appendChild(rv(b,i,60));
+    });
+    card.appendChild(cs);
+    card.appendChild(pop);
+    g.appendChild(card);
+  });
+  c.appendChild(g);
+
+  const chain=el('div','dnschain');
+  chain.innerHTML='<b>Nombre</b><i>→</i><b>DNS · guía telefónica</b><i>→</i><b>IP del host</b><i>+</i><b>puerto del contenedor</b>';
+  c.appendChild(chain);
+
+  const rule=el('div','rulebox');
+  rule.innerHTML='<b>Regla de diseño</b><p>El <b>nombre</b> identifica al host y el <b>puerto</b> identifica al contenedor. Todos los contenedores de un host comparten el mismo FQDN y se distinguen por el puerto publicado. Eso deja solo <b>dos registros DNS</b> —uno por host, apuntando a IPs estables— y un solo certificado sirve para todos los contenedores sin importar dónde estén.</p>';
+  c.appendChild(rule);
+}
+
+function dFqdn(){
+  const rows=[
+    ['PRIVATE_HOST','IP o nombre del servidor privado','IG_21 §6.1'],
+    ['PUBLIC_HOST','IP o nombre del servidor público','IG_21 §6.1'],
+    ['PRIVATE_IP','IP del servidor privado','IG_21 §6.1'],
+    ['PRIVATE_URL_REVERSE_PROXY','Dirección del reverse proxy del servidor privado','IG_21 §6.1'],
+    ['PUBLIC_URL_REVERSE_PROXY','Dirección del reverse proxy del servidor público','IG_21 §6.1'],
+    ['SSL_DIR','Directorio del servidor donde se almacenan los certificados SSL','IG_21 §5.2'],
+    ['PROJECT_NAME','Identificador de cualquier índole, por ejemplo el tipo de ambiente','IG_21 §6.1']
+  ];
+  detBody.innerHTML='<p style="margin:0 0 10px">El manual define los hosts admitiendo <b>IP o nombre</b>, y separa la dirección del reverse proxy de cada servidor. El directorio base de certificados definido por el operador se declara en <code>SSL_DIR</code> [2].</p>'
+    +tbl(['Variable','Definición','Origen'],rows)
+    +'<p style="margin:12px 0 6px"><b>Conceptos de DNS y alias</b></p>'
+    +'<ul style="margin:0;padding-left:18px">'
+    +'<li><b>Alias:</b> otro nombre que apunta al mismo destino. <code>servidorprivate.miempresa.com</code> y <code>srv-privado.miempresa.com</code> pueden resolver a la misma IP: dos nombres para un solo equipo.</li>'
+    +'<li><b>Dónde se define:</b> en el DNS como registro CNAME, o en la red de Docker como <i>network alias</i>, que solo funciona dentro de esa red.</li>'
+    +'<li><b>Por qué hace falta DNS:</b> para que un nombre sirva, alguien tiene que traducirlo a una IP. El DNS es la guía telefónica, no un archivo de configuración.</li>'
+    +'</ul>';
+}
+
+const CERTDIRS=[
+ {d:'00_CA',s:'CA',f:['CA.crt']},
+ {d:'01_Cache',s:'privado',f:['miempresa.crt','miempresa.key']},
+ {d:'02_QueuesApp',s:'privado',f:['miempresa.crt','miempresa.key']},
+ {d:'03_Application',s:'privado',f:['miempresa.crt','miempresa.key']},
+ {d:'04_SearchEngine',s:'privado',f:['miempresa.crt','miempresa.key']},
+ {d:'05_LogsCollectorPri',s:'privado',f:['miempresa.crt','miempresa.key','CA.crt']},
+ {d:'06_QueuesInt',s:'privado',f:['miempresa.crt','miempresa.key']},
+ {d:'07_DashboardCache',s:'privado',f:['miempresa.crt','miempresa.key']},
+ {d:'08_DashboardDB',s:'privado',f:['miempresa.crt','miempresa.key']},
+ {d:'09_Dashboard',s:'privado',f:['miempresa.crt','miempresa.key']},
+ {d:'10_Portal',s:'público',f:['miempresa.crt','miempresa.key']},
+ {d:'11_OrdersMgt',s:'público',f:['miempresa.crt','miempresa.key']},
+ {d:'12_Integration',s:'público',f:['miempresa.crt','miempresa.key']},
+ {d:'13_Chat',s:'público',f:['miempresa.crt','miempresa.key']},
+ {d:'14_Notifications',s:'público',f:['miempresa.crt','miempresa.key']},
+ {d:'15_LogsCollectorPub',s:'público',f:['miempresa.crt','miempresa.key','CA.crt']}
+];
+
+const CERTFILES=[
+  {f:'miempresa.crt',t:'Certificado hoja',pub:true,
+   d:'Es público. Declara "yo soy *.miempresa.com" y viene firmado por la entidad certificadora. Se copia en cada uno de los 15 subdirectorios de servicio.'},
+  {f:'miempresa.key',t:'Clave privada',pub:false,
+   d:'Es el secreto que demuestra que el certificado realmente es tuyo. Nunca se comparte ni se publica. Acompaña al certificado hoja en cada uno de los 15 subdirectorios.'},
+  {f:'CA.crt',t:'Certificado de la CA intermedia',pub:true,
+   d:'Es público. Corresponde a la entidad que firmó el certificado. Solo se ubica en 00_CA, 05_LogsCollectorPri y 15_LogsCollectorPub.'}
+];
+
+function rCerts(c){
+  const wc=el('div','rulebox');
+  wc.innerHTML='<b>Un certificado wildcard, replicado por servicio</b><p><code>*.miempresa.com</code> cubre exactamente un nivel de subdominio, así que <code>servidorprivate.miempresa.com</code> y <code>servidorpublic.miempresa.com</code> quedan cubiertos. El manual exige un certificado SSL/TLS por servicio [1][2], así que <b>el mismo par <code>miempresa.crt</code> + <code>miempresa.key</code> se copia en cada uno de los 15 subdirectorios</b>. El <code>CA.crt</code> solo se ubica en <code>00_CA</code>, <code>05_LogsCollectorPri</code> y <code>15_LogsCollectorPub</code>.</p>';
+  c.appendChild(wc);
+
+  const g=el('div','certgrid');
+  const desc=el('div','certdesc','Toca un archivo para ver su función.');
+  CERTFILES.forEach((f,i)=>{
+    const card=rv(el('div','certcard rv'),i,110);
+    card.appendChild(el('b',null,f.f));
+    card.appendChild(el('small',null,f.t));
+    card.appendChild(el('span','tag '+(f.pub?'pub':'priv'),f.pub?'público':'secreto'));
+    card.addEventListener('click',()=>{
+      [...g.children].forEach(x=>x.classList.remove('on'));
+      card.classList.add('on');
+      desc.textContent=f.d;
+    });
+    g.appendChild(card);
+  });
+  c.appendChild(g);
+  c.appendChild(desc);
+
+  const lab=el('div','zsub','Distribución por subdirectorio · toca uno para ver su contenido');
+  c.appendChild(lab);
+
+  const map=el('div','dirmap');
+  const panel=el('div','dirpanel');
+  CERTDIRS.forEach((d,i)=>{
+    const card=rv(el('div','dcard rv'),i,45);
+    card.appendChild(el('b',null,d.d));
+    card.appendChild(el('small',null,d.s));
+    const n=d.f.length;
+    const cls=n===1?'one':(n===3?'three':'two');
+    card.appendChild(el('span','n '+cls,n+(n===1?' archivo':' archivos')));
+    card.addEventListener('click',()=>{
+      [...map.children].forEach(x=>x.classList.remove('on'));
+      card.classList.add('on');
+      panel.innerHTML='';
+      panel.appendChild(el('h5',null,d.d+'/'));
+      const fl=el('div','files');
+      d.f.forEach(f=>{
+        const k=f.endsWith('.key')?'key':(f==='CA.crt'?'ca':'crt');
+        const row=el('div','filerow');
+        row.appendChild(el('span','dot '+k));
+        row.appendChild(el('span',null,f));
+        fl.appendChild(row);
+      });
+      panel.appendChild(fl);
+    });
+    map.appendChild(card);
+  });
+  c.appendChild(map);
+  c.appendChild(panel);
+
+  setTimeout(()=>{
+    if(map.children[1]) map.children[1].click();
+  },300);
+}
+
+function dCerts(){
+  detBody.innerHTML='<p style="margin:0 0 10px">El apartado 5.2 exige que <b>cada servicio tenga su propio certificado SSL/TLS</b>, porque cada uno está alojado en un contenedor independiente [1][2]. La estructura de directorios es <code>directoriobase / proyecto / instancia BD / esquema BD</code> [1][2], con el directorio base declarado en <code>SSL_DIR</code> [2].</p>'
+    +'<p style="margin:12px 0 6px"><b>Subdirectorios documentados</b></p>'
+    +tbl(['Servidor','Subdirectorios','Origen'],[
+      ['Privado','01_Cache · 02_QueuesApp · 03_Application · 04_SearchEngine · 05_LogsCollectorPri · 06_QueuesInt · 07_DashboardCache · 08_DashboardDB · 09_Dashboard','IG_21 §5.2 [1][2]'],
+      ['Público','10_Portal · 11_OrdersMgt · 12_Integration · 13_Chat · 14_Notifications · 15_LogsCollectorPub','IG_21 §5.2 [1][2]'],
+      ['Adicional','00_CA','decisión del usuario']
+    ])
+    +'<p style="margin:12px 0 6px"><b>Distribución de archivos</b></p>'
+    +tbl(['Archivo','Ubicación','Copias'],[
+      ['miempresa.crt','01 a 15','15'],
+      ['miempresa.key','01 a 15','15'],
+      ['CA.crt','00_CA · 05_LogsCollectorPri · 15_LogsCollectorPub','3']
+    ])
+    +'<p style="margin:12px 0 6px"><b>Por qué los tres y no basta con uno</b></p>'
+    +'<p style="margin:0">El certificado por sí solo no prueba nada, la clave privada por sí sola no dice a quién pertenece, y ninguno de los dos permite al otro extremo llegar hasta una autoridad en la que confíe.</p>';
+}
+
+const TLSSTEPS=[
+  ['El cliente abre la conexión','Envía la petición al FQDN del host en el puerto del contenedor destino. Todavía no viaja ningún dato de aplicación.'],
+  ['El servidor envía su certificado y la cadena','Presenta el certificado hoja y, cuando aplica, el certificado de la CA intermedia.'],
+  ['El cliente valida tres cosas','Que la cadena llegue a una CA en la que confía, que el nombre usado en la URL esté cubierto por el SAN, y que el certificado esté vigente.'],
+  ['El servidor demuestra poseer la clave privada','Firma un reto que el cliente verifica con la clave pública del certificado.'],
+  ['Canal establecido','Recién aquí empieza a viajar el tráfico cifrado.']
+];
+
+function rTls(c){
+  const ex=el('div','rulebox');
+  ex.innerHTML='<b>Llamada entre contenedores</b><p>Un contenedor del host 1 llama a otro del mismo host con <code>https://servidorprivate.miempresa.com:11320</code>, y a uno del host 2 con <code>https://servidorpublic.miempresa.com:11321</code>. Nunca por IP ni por el nombre interno de Docker.</p>';
+  c.appendChild(ex);
+
+  const g=el('div','tls');
+  const nodes=[];
+  TLSSTEPS.forEach((s,i)=>{
+    const d=rv(el('div','tlsrow rv'),i,110);
+    d.innerHTML='<span class="tlsn">'+(i+1)+'</span><span class="tlsx"><b>'+s[0]+
+                '</b><small>'+s[1]+'</small></span>';
+    d.addEventListener('click',()=>{
+      nodes.forEach(x=>x.classList.remove('on'));
+      d.classList.add('on');
+    });
+    g.appendChild(d);nodes.push(d);
+  });
+  c.appendChild(g);
+
+  nodes.forEach((d,i)=>{
+    setTimeout(()=>{
+      nodes.forEach(x=>x.classList.remove('on'));
+      d.classList.add('on');
+    },350+i*800);
+  });
+}
+
+function dTls(){
+  detBody.innerHTML='<p style="margin:0 0 10px">El handshake TLS ocurre <b>antes de enviar un solo byte de datos</b>. El servidor envía su certificado y la cadena; el cliente valida y luego el servidor demuestra poseer la clave privada.</p>'
+    +'<p style="margin:0 0 6px"><b>Las tres validaciones del cliente:</b></p>'
+    +'<ul style="margin:0 0 12px;padding-left:18px">'
+    +'<li>Que la cadena de certificados llegue a una CA en la que el cliente confíe.</li>'
+    +'<li>Que el nombre usado en la URL esté cubierto por el campo SAN del certificado.</li>'
+    +'<li>Que el certificado esté vigente.</li>'
+    +'</ul>'
+    +'<p style="margin:0 0 6px"><b>Implicación práctica:</b> si un contenedor llama a otro por IP en lugar de por el FQDN cubierto por el wildcard, la validación del SAN falla aunque el certificado sea válido. Por eso la regla de usar siempre el alias del host más el puerto.</p>'
+    +'<p style="margin:12px 0 0">El documento de arquitectura indica que la comunicación segura entre componentes y con sistemas externos se establece mediante <b>TLS 1.2</b>, pero no describe el handshake ni el modelo de certificados.</p>';
+}
+
+const PORTS=[
+['priv','DB exporter','DB_EXPORTER_PORT',[11323,11423,11523,11623,13323]],
+['priv','Cache','CACHE_PORT',[11318,11418,11518,11618,13318]],
+['priv','Cache','CACHE_METRICS_PORT',[11315,11415,11515,11615,13315]],
+['priv','Cache','CACHE_MASTER_PORT',[11318,11418,11518,11618,13318]],
+['priv','Cache','CACHE_SENTINEL_PORT',[11352,11452,11552,11652,13352]],
+['priv','Cache','CACHE_SENTINEL_METRICS_PORT',[11353,11453,11553,11653,13353]],
+['priv','Queues App','QUEUESAPP_PORT',[11319,11419,11519,11619,13319]],
+['priv','Queues App','QUEUESAPP_CONSOLE_PORT',[11317,11417,11517,11617,13317]],
+['priv','Queues App','QUEUESAPP_METRICS_PORT',[11314,11414,11514,11614,13314]],
+['priv','Queues App','QUEUESAPP_JMX_PORT',[11304,11404,11504,11604,13304]],
+['priv','Application','APP_PORT',[11320,11420,11520,11620,13320]],
+['priv','Application','APP_JMX_PORT',[11300,11400,11500,11600,13300]],
+['priv','Application','APP_CUSTOM_PORT',[11350,11450,11550,11650,13350]],
+['priv','Search Engine','SEARCH_PORT',[11334,11434,11534,11634,13334]],
+['priv','Search Engine','SEARCH_JMX_PORT',[11306,11406,11506,11606,13306]],
+['priv','Queues Int','QUEUESINT_PORT',[11326,11426,11526,11626,13326]],
+['priv','Queues Int','QUEUESINT_CONSOLE_PORT',[11316,11416,11516,11616,13316]],
+['priv','Queues Int','QUEUESINT_METRICS_PORT',[11313,11413,11513,11613,13313]],
+['priv','Queues Int','QUEUESINT_JMX_PORT',[11305,11405,11505,11605,13305]],
+['priv','Dashboard cache','DASHBOARD_CACHE_PORT',[11342,11442,11542,11642,13342]],
+['priv','Dashboard cache','DASHBOARD_CACHE_METRICS_PORT',[11347,11447,11547,11647,13347]],
+['priv','Dashboard cache','DASHBOARD_CACHE_MASTER_PORT',[11342,11442,11542,11642,13342]],
+['priv','Dashboard cache','DASHBOARD_CACHE_SENTINEL_PORT',[11343,11443,11543,11643,13343]],
+['priv','Dashboard cache','DASHBOARD_CACHE_SENTINEL_METRICS_PORT',[11354,11454,11554,11654,13354]],
+['priv','Dashboard DB','DASHBOARD_DB_PORT',[11341,11441,11541,11641,13341]],
+['priv','Dashboard DB','DASHBOARD_DB_METRICS_PORT',[11346,11446,11546,11646,13346]],
+['priv','Dashboard DB','DASHBOARD_DB_MASTER_PORT',[11341,11441,11541,11641,13341]],
+['priv','Dashboard DB','DASHBOARD_DB_MANAGER_PORT',[11355,11455,11555,11655,13355]],
+['priv','Dashboard DB','DASHBOARD_DB_MANAGER_METRICS_PORT',[11356,11456,11556,11656,13356]],
+['priv','Dashboard','DASHBOARD_PORT',[11340,11440,11540,11640,13340]],
+['priv','Dashboard','DASHBOARD_METRICS_PORT',[11345,11445,11545,11645,13345]],
+['pub','Portal','PORTAL_PORT',[11321,11421,11521,11621,13321]],
+['pub','Portal','PORTAL_JMX_PORT',[11302,11402,11502,11602,13302]],
+['pub','Orders Management','ORDERSMGT_PORT',[11322,11422,11522,11622,13322]],
+['pub','Orders Management','ORDERSMGT_JMX_PORT',[11303,11403,11503,11603,13303]],
+['pub','Integrations','INT_PORT',[11327,11427,11527,11627,13327]],
+['pub','Integrations','INT_METRICS_PORT',[11331,11431,11531,11631,13331]],
+['pub','Integrations','INT_JMX_PORT',[11301,11401,11501,11601,13301]],
+['pub','Chat','CHAT_PORT',[11325,11425,11525,11625,13325]],
+['pub','Notificaciones','NOTIF_PORT',[11332,11432,11532,11632,13332]],
+['pub','Notificaciones','NOTIF_PORT_REST',[11333,11433,11533,11633,13333]]
+];
+
+let portEnv=0;
+
+function buildPortPop(r){
+  const p=el('div','pop');
+  const hd=el('div','pophead');
+  hd.appendChild(el('b',null,r[2]));
+  const x=el('button','popclose','✕');
+  x.type='button';
+  x.addEventListener('click',()=>p.remove());
+  hd.appendChild(x);
+  p.appendChild(hd);
+  p.appendChild(el('p','popdesc',
+    'Variable de configuración del servicio '+r[1]+' en el servidor '+
+    (r[0]==='priv'?'privado':'público')+'. El valor cambia por ambiente y se declara en el archivo .env correspondiente.'));
+  const g=el('div','popgrid');
+  for(let i=0;i<5;i++){
+    const it=el('div','popitem');
+    it.appendChild(el('small',null,'Ambiente '+(i+1)));
+    it.appendChild(el('span',null,String(r[3][i])));
+    g.appendChild(it);
+  }
+  p.appendChild(g);
+  p.appendChild(el('span','poptag usr','estándar de puertos definido por ti'));
+  return p;
+}
+
+function rPorts(c){
+  const bar=el('div','envsel');
+  bar.appendChild(el('span','envlab','Ambiente'));
+  const btns=[];
+  for(let i=0;i<5;i++){
+    const b=el('button','envbtn',String(i+1));
+    b.type='button';
+    b.addEventListener('click',()=>{portEnv=i;refresh();});
+    bar.appendChild(b);btns.push(b);
+  }
+  const bAll=el('button','envbtn','Todos');
+  bAll.type='button';
+  bAll.addEventListener('click',()=>{portEnv=-1;refresh();});
+  bar.appendChild(bAll);btns.push(bAll);
+  c.appendChild(bar);
+
+  const sum=el('div','portsum');
+  sum.innerHTML='<span><b>41</b> variables de puerto</span>'
+    +'<span><b>31</b> servidor privado</span>'
+    +'<span><b>10</b> servidor público</span>'
+    +'<span>patrón <b>113 → 114 → 115 → 116 → 133</b></span>';
+  c.appendChild(sum);
+
+  const host=el('div');
+  const pop=el('div');
+  c.appendChild(host);
+  c.appendChild(pop);
+
+  function refresh(){
+    btns.forEach((b,i)=>{
+      const on=(i<5)?(portEnv===i):(portEnv===-1);
+      b.classList.toggle('on',on);
+    });
+    host.innerHTML='';pop.innerHTML='';
+    host.appendChild(buildTable());
+  }
+
+  function buildTable(){
+    const wrap=el('div','ptwrap');
+    const t=document.createElement('table');t.className='pt';
+    const thead=document.createElement('thead');
+    let h='<tr><th>Servidor</th><th>Servicio</th><th>Variable .env</th>';
+    for(let i=0;i<5;i++) h+='<th class="'+(portEnv===i?'hl':'')+'">A'+(i+1)+'</th>';
+    h+='</tr>';
+    thead.innerHTML=h;
+    t.appendChild(thead);
+    const tb=document.createElement('tbody');
+    PORTS.forEach(r=>{
+      const tr=document.createElement('tr');
+      tr.className='prow';
+      let cells='<td class="sv '+(r[0]==='priv'?'p':'u')+'">'+(r[0]==='priv'?'privado':'público')+'</td>';
+      cells+='<td>'+r[1]+'</td>';
+      cells+='<td class="var">'+r[2]+'</td>';
+      for(let i=0;i<5;i++) cells+='<td class="num'+(portEnv===i?' hl':'')+'">'+r[3][i]+'</td>';
+      tr.innerHTML=cells;
+      tr.addEventListener('click',()=>{
+        [...tb.children].forEach(x=>x.classList.remove('sel'));
+        tr.classList.add('sel');
+        pop.innerHTML='';
+        pop.appendChild(buildPortPop(r));
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    wrap.appendChild(t);
+    return wrap;
+  }
+
+  refresh();
+}
+
+function dPorts(){
+  const dup=[
+    ['Cache','CACHE_PORT / CACHE_MASTER_PORT','11318'],
+    ['Dashboard cache','DASHBOARD_CACHE_PORT / DASHBOARD_CACHE_MASTER_PORT','11342'],
+    ['Dashboard DB','DASHBOARD_DB_PORT / DASHBOARD_DB_MASTER_PORT','11341']
+  ];
+  detBody.innerHTML='<p style="margin:0 0 10px">El estándar se define <b>antes</b> de configurar el <code>.env</code>: cada ambiente recibe un bloque de puertos propio para que varios despliegues puedan coexistir en la misma infraestructura sin colisiones.</p>'
+    +'<p style="margin:0 0 6px"><b>Patrón de asignación:</b> los ambientes 1 a 4 son consecutivos (prefijo 113, 114, 115, 116); el ambiente 5 usa el prefijo 133.</p>'
+    +'<p style="margin:12px 0 6px"><b>Pares que comparten puerto</b> (el maestro reutiliza el puerto del principal):</p>'
+    +tbl(['Servicio','Variables','Puerto A1'],dup)
+    +'<p style="margin:12px 0 6px"><b>Observaciones:</b></p>'
+    +'<ul style="margin:0;padding-left:18px">'
+    +'<li>Las variables <code>*_SENTINEL_*</code>, <code>*_MASTER_PORT</code> y <code>DASHBOARD_DB_MANAGER_*</code> pertenecen a componentes de alta disponibilidad, excluidos del alcance de la capacitación, pero forman parte del estándar.</li>'
+    +'<li><code>DB_EXPORTER_PORT</code> no aparece en los fragmentos del apartado 6 disponibles.</li>'
+    +'</ul>';
+}
+
+const SUBNETS=[
+['priv','Cache','CACHE_SUBNET',['10.10.240.0/30','10.10.240.48/30','10.10.240.96/30','10.10.240.144/30','10.10.240.192/30']],
+['priv','Queues App','QUEUESAPP_SUBNET',['10.10.240.4/30','10.10.240.52/30','10.10.240.100/30','10.10.240.148/30','10.10.240.196/30']],
+['priv','Application','APP_SUBNET',['10.10.240.8/30','10.10.240.56/30','10.10.240.104/30','10.10.240.152/30','10.10.240.200/30']],
+['priv','Search Engine','SEARCH_SUBNET',['10.10.240.12/30','10.10.240.60/30','10.10.240.108/30','10.10.240.156/30','10.10.240.204/30']],
+['priv','Logs privado','LOGSPRIV_SUBNET',['10.10.240.16/30','10.10.240.64/30','10.10.240.112/30','10.10.240.160/30','10.10.240.208/30']],
+['priv','Queues Int','QUEUESINT_SUBNET',['10.10.240.20/30','10.10.240.68/30','10.10.240.116/30','10.10.240.164/30','10.10.240.212/30']],
+['priv','Dashboard cache','DASHBOARD_CACHE_SUBNET',['10.10.241.0/30','10.10.241.12/30','10.10.241.24/30','10.10.241.36/30','10.10.241.48/30']],
+['priv','Dashboard cache Sentinel','DASHBOARD_CACHE_SENTINEL_SUBNET',['10.10.241.184/30','10.10.241.180/30','10.10.241.188/30','10.10.241.192/30','10.10.241.196/30']],
+['priv','Dashboard DB','DASHBOARD_DB_SUBNET',['10.10.241.4/30','10.10.241.16/30','10.10.241.28/30','10.10.241.40/30','10.10.241.52/30']],
+['priv','Dashboard DB Manager','DASHBOARD_DB_MANAGER_SUBNET',['10.10.241.208/30','10.10.241.212/30','10.10.241.216/30','10.10.241.220/30','10.10.241.224/30']],
+['priv','Dashboard','DASHBOARD_SUBNET',['10.10.241.8/30','10.10.241.20/30','10.10.241.32/30','10.10.241.44/30','10.10.241.56/30']],
+['pub','Portal','PORTAL_SUBNET',['10.10.240.24/30','10.10.240.72/30','10.10.240.120/30','10.10.240.168/30','10.10.240.216/30']],
+['pub','Orders Management','ORDERSMGT_SUBNET',['10.10.240.28/30','10.10.240.76/30','10.10.240.124/30','10.10.240.172/30','10.10.240.220/30']],
+['pub','Integrations','INT_SUBNET',['10.10.240.32/30','10.10.240.80/30','10.10.240.128/30','10.10.240.176/30','10.10.240.224/30']],
+['pub','Chat','CHAT_SUBNET',['10.10.240.36/30','10.10.240.84/30','10.10.240.132/30','10.10.240.180/30','10.10.240.228/30']],
+['pub','Notificaciones','NOTIF_SUBNET',['10.10.240.40/30','10.10.240.88/30','10.10.240.136/30','10.10.240.184/30','10.10.240.232/30']],
+['pub','Logs público','LOGSPUB_SUBNET',['10.10.240.44/30','10.10.240.92/30','10.10.240.140/30','10.10.240.188/30','10.10.240.236/30']]
+];
+
+let subEnv=0;
+
+function buildSubPop(r){
+  const p=el('div','pop');
+  const hd=el('div','pophead');
+  hd.appendChild(el('b',null,r[2]));
+  const x=el('button','popclose','✕');
+  x.type='button';
+  x.addEventListener('click',()=>p.remove());
+  hd.appendChild(x);
+  p.appendChild(hd);
+  p.appendChild(el('p','popdesc',
+    'Subred Docker del contenedor del servicio '+r[1]+' en el servidor '+
+    (r[0]==='priv'?'privado':'público')+'. Máscara /30: cuatro direcciones por subred, de las cuales Docker consume una para el gateway del bridge, dejando una útil para el contenedor.'));
+  const g=el('div','popgrid');
+  for(let i=0;i<5;i++){
+    const it=el('div','popitem');
+    it.appendChild(el('small',null,'Ambiente '+(i+1)));
+    it.appendChild(el('span',null,r[3][i]));
+    g.appendChild(it);
+  }
+  p.appendChild(g);
+  p.appendChild(el('span','poptag usr','estándar de subredes definido por ti'));
+  return p;
+}
+
+function rSubnets(c){
+  const bar=el('div','envsel');
+  bar.appendChild(el('span','envlab','Ambiente'));
+  const btns=[];
+  for(let i=0;i<5;i++){
+    const b=el('button','envbtn',String(i+1));
+    b.type='button';
+    b.addEventListener('click',()=>{subEnv=i;refresh();});
+    bar.appendChild(b);btns.push(b);
+  }
+  const bAll=el('button','envbtn','Todos');
+  bAll.type='button';
+  bAll.addEventListener('click',()=>{subEnv=-1;refresh();});
+  bar.appendChild(bAll);btns.push(bAll);
+  c.appendChild(bar);
+
+  const sum=el('div','portsum');
+  sum.innerHTML='<span><b>17</b> variables de subred</span>'
+    +'<span><b>11</b> servidor privado</span>'
+    +'<span><b>6</b> servidor público</span>'
+    +'<span>rango <b>10.10.240.0/23</b> · máscara <b>/30</b></span>';
+  c.appendChild(sum);
+
+  const host=el('div');
+  const pop=el('div');
+  c.appendChild(host);
+  c.appendChild(pop);
+
+  function refresh(){
+    btns.forEach((b,i)=>{
+      const on=(i<5)?(subEnv===i):(subEnv===-1);
+      b.classList.toggle('on',on);
+    });
+    host.innerHTML='';pop.innerHTML='';
+    host.appendChild(buildTable());
+  }
+
+  function buildTable(){
+    const wrap=el('div','ptwrap');
+    const t=document.createElement('table');t.className='pt';
+    const thead=document.createElement('thead');
+    let h='<tr><th>Servidor</th><th>Servicio</th><th>Variable .env</th>';
+    for(let i=0;i<5;i++) h+='<th class="'+(subEnv===i?'hl':'')+'">A'+(i+1)+'</th>';
+    h+='</tr>';
+    thead.innerHTML=h;
+    t.appendChild(thead);
+    const tb=document.createElement('tbody');
+    SUBNETS.forEach(r=>{
+      const tr=document.createElement('tr');
+      tr.className='prow';
+      let cells='<td class="sv '+(r[0]==='priv'?'p':'u')+'">'+(r[0]==='priv'?'privado':'público')+'</td>';
+      cells+='<td>'+r[1]+'</td>';
+      cells+='<td class="var">'+r[2]+'</td>';
+      for(let i=0;i<5;i++) cells+='<td class="num'+(subEnv===i?' hl':'')+'">'+r[3][i]+'</td>';
+      tr.innerHTML=cells;
+      tr.addEventListener('click',()=>{
+        [...tb.children].forEach(x=>x.classList.remove('sel'));
+        tr.classList.add('sel');
+        pop.innerHTML='';
+        pop.appendChild(buildSubPop(r));
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    wrap.appendChild(t);
+    return wrap;
+  }
+
+  refresh();
+}
+
+function dSubnets(){
+  detBody.innerHTML='<p style="margin:0 0 10px">El rango <code>10.10.240.0/23</code> cubre <b>512 direcciones</b> (10.10.240.0 a 10.10.241.255). El estándar asigna <b>85 subredes /30</b>, es decir <b>340 direcciones</b>, quedando <b>172 libres</b>.</p>'
+    +'<p style="margin:0 0 6px"><b>Patrón de asignación:</b></p>'
+    +'<ul style="margin:0 0 12px;padding-left:18px">'
+    +'<li><b>10.10.240.x</b> — los doce servicios base ocupan bloques de <b>48 direcciones por ambiente</b> (12 subredes /30 × 4), con desplazamiento constante de +48: A1 arranca en <code>.0</code>, A2 en <code>.48</code>, A3 en <code>.96</code>, A4 en <code>.144</code> y A5 en <code>.192</code>.</li>'
+    +'<li><b>10.10.241.x</b> — los tres servicios de tableros usan bloques de <b>12 direcciones por ambiente</b> con desplazamiento +12.</li>'
+    +'</ul>'
+    +'<p style="margin:12px 0 6px"><b>Notas:</b></p>'
+    +'<ul style="margin:0;padding-left:18px">'
+    +'<li><code>DASHBOARD_CACHE_SENTINEL_SUBNET</code> en A1 = <code>10.10.241.184/30</code>, valor confirmado.</li>'
+    +'<li><b>Alcance HA:</b> <code>DASHBOARD_CACHE_SENTINEL_SUBNET</code> y <code>DASHBOARD_DB_MANAGER_SUBNET</code> corresponden a componentes de alta disponibilidad, excluidos de la capacitación pero presentes en el estándar.</li>'
+    +'</ul>';
+}
+
+let act2Tab='fqdn';
+function act2Detail(){
+  if(act2Tab==='certs') dCerts();
+  else if(act2Tab==='tls') dTls();
+  else if(act2Tab==='subnets') dSubnets();
+  else if(act2Tab==='ports') dPorts();
+  else dFqdn();
+}
+
+/* ============ 3 · DESCARGA DE IMÁGENES ============ */
+const REPO=[
+  {n:'openintl_searchengine.zip',sz:'1337 MB',srv:'privado',t:'Archivo Zip'},
+  {n:'openintl_queuesint.zip',sz:'390 MB',srv:'privado',t:'Archivo Zip'},
+  {n:'openintl_queuesapp.zip',sz:'391 MB',srv:'privado',t:'Archivo Zip'},
+  {n:'openintl_portal.zip',sz:'855 MB',srv:'público',t:'Archivo Zip'},
+  {n:'openintl_ordersmanagement.zip',sz:'782 MB',srv:'público',t:'Archivo Zip'},
+  {n:'openintl_notifications.zip',sz:'494 MB',srv:'público',t:'Archivo Zip'},
+  {n:'openintl_logscollectorpub.zip',sz:'204 MB',srv:'público',t:'Archivo Zip'},
+  {n:'openintl_logscollectorpriv.zip',sz:'204 MB',srv:'privado',t:'Archivo Zip'},
+  {n:'openintl_integration.zip',sz:'709 MB',srv:'público',t:'Archivo Zip'},
+  {n:'openintl_dashboarddbmanager.zip',sz:'58 MB',srv:'HA',t:'Archivo Zip'},
+  {n:'openintl_dashboarddb.zip',sz:'451 MB',srv:'privado',t:'Archivo Zip'},
+  {n:'openintl_dashboardcache.zip',sz:'113 MB',srv:'privado',t:'Archivo Zip'},
+  {n:'openintl_dashboard.zip',sz:'1389 MB',srv:'privado',t:'Archivo Zip'},
+  {n:'openintl_chat.zip',sz:'567 MB',srv:'público',t:'Archivo Zip'},
+  {n:'openintl_cache.zip',sz:'113 MB',srv:'privado',t:'Archivo Zip'},
+  {n:'openintl_application.zip',sz:'1071 MB',srv:'privado',t:'Archivo Zip'},
+  {n:'composePublicVM.yml',sz:'0 MB',srv:'público',t:'Archivo YML'},
+  {n:'composePrivateVM.yml',sz:'0 MB',srv:'privado',t:'Archivo YML'},
+  {n:'.envPublic',sz:'0 MB',srv:'público',t:'Archivo ENVPUB'},
+  {n:'.envPrivate',sz:'0 MB',srv:'privado',t:'Archivo ENVPRI'}
+];
+
+const FECHA='2026-10-30';
+
+const NAV={
+  'root':{
+    path:'/',
+    crumb:'root /',
+    items:[
+      {n:'Arriba..',up:true,go:'root'},
+      {n:'8.00.000',dir:true,go:'8.00.000'},
+      {n:'Custom',dir:true},
+      {n:'7.08.022',dir:true}
+    ]
+  },
+  '8.00.000':{
+    path:'/8.00.000',
+    crumb:'root / 8.00.000',
+    items:[
+      {n:'Arriba..',up:true,go:'root'},
+      {n:'Containers',dir:true,go:'8.00.000/Containers'}
+    ]
+  },
+  '8.00.000/Containers':{
+    path:'/8.00.000/Containers',
+    crumb:'root / 8.00.000 /Containers',
+    items:[
+      {n:'Arriba..',up:true,go:'8.00.000'},
+      {n:'8.59.1',dir:true},
+      {n:'8.59.0',dir:true,go:'8.00.000/Containers/8.59.0'},
+      {n:'8.58.6',dir:true},
+      {n:'8.58.0',dir:true}
+    ]
+  },
+  '8.00.000/Containers/8.59.0':{
+    path:'/8.00.000/Containers/8.59.0',
+    crumb:'root / 8.00.000 /Containers /8.59.0',
+    items:[{n:'Arriba..',up:true,go:'8.00.000/Containers'}].concat(
+      REPO.map(f=>({n:f.n,file:true,tipo:f.t,sz:f.sz}))
+    )
+  }
+};
+
+function buildLogin(host){
+  const wrap=el('div','dlwrap rv');
+  const bar=el('div','dlbar');
+  bar.innerHTML='<span></span><span></span><span></span><em>downloads.openintl.com/index.php</em>';
+  wrap.appendChild(bar);
+
+  const head=el('div','dlhead');
+  head.innerHTML='<div class="dllogo">Open</div><div class="dlsub">Repositorio de descargas</div>';
+  wrap.appendChild(head);
+
+  const lang=el('div','dllang');
+  lang.innerHTML='<span>Idioma:</span><select class="dlsel"><option>Español</option><option>English</option></select>';
+  wrap.appendChild(lang);
+
+  const form=el('div','dlform');
+
+  const r1=el('div','dlrow');
+  r1.appendChild(el('label',null,'Usuario'));
+  const u=el('input','dlinput');
+  u.value='ftpcoopel';
+  u.readOnly=true;
+  r1.appendChild(u);
+  form.appendChild(r1);
+
+  const r2=el('div','dlrow');
+  r2.appendChild(el('label',null,'Contraseña'));
+  const p=el('input','dlinput pw');
+  p.type='password';
+  p.value='xxxxxxxxxxxx';
+  p.readOnly=true;
+  r2.appendChild(p);
+  form.appendChild(r2);
+
+  const b=el('button','dlbtn','Iniciar');
+  b.type='button';
+  form.appendChild(b);
+
+  form.appendChild(el('div','dlmsg','Credenciales entregadas por el administrador del repositorio.'));
+
+  wrap.appendChild(form);
+
+  b.addEventListener('click',()=>{
+    host.innerHTML='';
+    host.appendChild(buildBrowser('root'));
+  });
+
+  return wrap;
+}
+
+function buildBrowser(startKey){
+  let current=startKey||'root';
+  const wrap=el('div','dlwrap rv');
+
+  const bar=el('div','dlbar');
+  bar.innerHTML='<span></span><span></span><span></span><em>downloads.openintl.com/index.php</em>';
+  wrap.appendChild(bar);
+
+  const head=el('div','dlhead');
+  head.innerHTML='<div class="dllogo">Open</div>';
+  wrap.appendChild(head);
+
+  const tools=el('div','dltools');
+  tools.innerHTML='<i class="ref" title="Refrescar">⟳</i><i class="pow" title="Salir">⏻</i>';
+  wrap.appendChild(tools);
+
+  const search=el('div','dlsearch');
+  const inp=el('input');
+  inp.type='text';
+  inp.readOnly=true;
+  search.appendChild(inp);
+  wrap.appendChild(search);
+
+  const crumb=el('div','dlcrumb');
+  wrap.appendChild(crumb);
+
+  const tblEl=document.createElement('table');
+  tblEl.className='dltable';
+  tblEl.innerHTML='<thead><tr><th>Nombre</th><th>Tipo</th><th>Tamaño</th><th>Fecha</th></tr></thead>';
+  const tbody=document.createElement('tbody');
+  tblEl.appendChild(tbody);
+  wrap.appendChild(tblEl);
+
+  function render(key){
+    current=key;
+    const node=NAV[key];
+    inp.value=node.path;
+    crumb.innerHTML='Arbol de directorios: <b>'+node.crumb+'</b>';
+    tbody.innerHTML='';
+
+    node.items.forEach(it=>{
+      const tr=document.createElement('tr');
+      const td0=document.createElement('td');
+      const nm=el('div','nm');
+
+      if(it.up||it.dir){
+        nm.appendChild(el('span','folder'+(it.up?' up':'')));
+      } else {
+        const cls=it.tipo==='Archivo Zip'?'zip':(it.tipo==='Archivo YML'?'yml':'env');
+        nm.appendChild(el('span','fdoc '+cls));
+      }
+      nm.appendChild(el('span',null,it.n));
+      td0.appendChild(nm);
+      tr.appendChild(td0);
+
+      tr.appendChild(el('td',null,it.up?'':(it.dir?'Directorio':it.tipo)));
+      tr.appendChild(el('td',null,it.sz||''));
+      tr.appendChild(el('td',null,it.up||it.dir?'':FECHA));
+
+      if(it.go){
+        tr.className='clickable';
+        tr.addEventListener('click',()=>render(it.go));
+      }
+      tbody.appendChild(tr);
+    });
+  }
+
+  render(current);
+  return wrap;
+}
+
+function rAuth(c){
+  const host=el('div');
+  c.appendChild(host);
+  host.appendChild(buildLogin(host));
+}
+
+function rDownload(c){
+  const path=el('div','dlpath');
+  path.innerHTML='<b>8.00.000</b><i>/</i><b>Containers</b><i>/</i><b class="end">8.59.0</b>';
+  c.appendChild(path);
+
+  const sum=el('div','portsum');
+  sum.innerHTML='<span><b>20</b> archivos</span>'
+    +'<span><b>16</b> imágenes .zip</span>'
+    +'<span><b>4</b> de configuración</span>'
+    +'<span><b>11</b> privado · <b>8</b> público · <b>1</b> HA</span>';
+  c.appendChild(sum);
+
+  const list=el('div','flist2');
+  REPO.forEach((f,i)=>{
+    const cfg=f.n.indexOf('.zip')<0;
+    const row=rv(el('div','frow2 rv'+(cfg?' cfgrow':''),''),i,30);
+    row.appendChild(el('span','fi '+(cfg?'cfg':'zip')));
+    row.appendChild(el('span','fn',f.n));
+    row.appendChild(el('span','fsz',f.sz));
+    const cls=f.srv==='privado'?'p':(f.srv==='público'?'u':'h');
+    row.appendChild(el('span','fs '+cls,f.srv));
+    list.appendChild(row);
+  });
+  c.appendChild(list);
+
+  const note=el('div','mut');
+  note.style.cssText='font-size:10.5px;margin-top:10px;line-height:1.6';
+  note.innerHTML='Los cuatro archivos de configuración —<b>.envPrivate</b> y <b>composePrivateVM.yml</b> para el privado, <b>.envPublic</b> y <b>composePublicVM.yml</b> para el público— se descargan junto con las imágenes y se almacenan en el servidor que corresponde. '
+    +'<b>openintl_dashboarddbmanager.zip</b> corresponde al componente de alta disponibilidad, excluido del alcance.';
+  c.appendChild(note);
+}
+
+let act3Tab='auth';
+function act3Detail(){
+  if(act3Tab==='download') dDownload();
+  else dAuth();
+}
+
+function dAuth(){
+  detBody.innerHTML='<p style="margin:0 0 10px">El acceso al repositorio se hace con usuario y contraseña entregados por el administrador. La pantalla corresponde a <code>downloads.openintl.com/index.php</code>.</p>'
+    +'<p style="margin:12px 0 6px"><b>Pantalla de acceso</b></p>'
+    +tbl(['Elemento','Contenido'],[
+      ['Cabecera','Logotipo de Open'],
+      ['Selector de idioma','Español / English'],
+      ['Usuario','ftpcoopel'],
+      ['Contraseña','campo enmascarado'],
+      ['Acción','botón Iniciar']
+    ])
+    +'<p style="margin:12px 0 6px"><b>Navegación posterior</b></p>'
+    +tbl(['Nivel','Ruta','Contenido'],[
+      ['1','root /','Arriba.. · 8.00.000 · Custom · 7.08.022'],
+      ['2','root / 8.00.000','Arriba.. · Containers'],
+      ['3','root / 8.00.000 /Containers','Arriba.. · 8.59.1 · 8.59.0 · 8.58.6 · 8.58.0'],
+      ['4','root / 8.00.000 /Containers /8.59.0','16 imágenes .zip + 4 archivos de configuración']
+    ]);
+}
+
+function dDownload(){
+  detBody.innerHTML='<p style="margin:0 0 10px">La ruta final del repositorio es <code>8.00.000 / Containers / 8.59.0</code>. Allí se listan las imágenes de cada servicio junto con los cuatro archivos de configuración.</p>'
+    +'<p style="margin:12px 0 6px"><b>Inventario por servidor</b></p>'
+    +tbl(['Servidor','Archivos','Total'],[
+      ['privado','9 imágenes .zip + .envPrivate + composePrivateVM.yml','11'],
+      ['público','6 imágenes .zip + .envPublic + composePublicVM.yml','8'],
+      ['alta disponibilidad','openintl_dashboarddbmanager.zip','1']
+    ])
+    +'<p style="margin:12px 0 6px"><b>Archivos de configuración</b></p>'
+    +tbl(['Archivo','Servidor','Función'],[
+      ['.envPrivate','privado','Variables del servidor privado · se renombra a .env'],
+      ['composePrivateVM.yml','privado','Subir y bajar los servicios del servidor privado'],
+      ['.envPublic','público','Variables del servidor público · se renombra a .env'],
+      ['composePublicVM.yml','público','Subir y bajar los servicios del servidor público']
+    ]);
+}
+
+/* ============ 4 ============ */
+function rLoad(c){
+  const p=el('pre');
+  [['$ unzip openintl_application.zip','cmd'],
+   ['Archive: openintl_application.zip','mut'],
+   ['→ openintl_application.tar',''],
+   ['$ docker load -i openintl_application.tar','cmd'],
+   ['Loaded image: openintl/application:us-XXXX','ok'],
+   ['',''],
+   ['$ docker images','cmd'],
+   ['REPOSITORY               TAG       SIZE','mut'],
+   ['openintl/application    us-XXXX   1.4GB',''],
+   ['openintl/cache          us-XXXX   182MB','']
+  ].forEach((l,i)=>{p.appendChild(rv(el('div',l[1]+' rv',l[0]||'&nbsp;'),i,110));});
+  c.appendChild(p);
+}
+function dLoad(){
+  const rows=[
+    ['openintl_cache.zip','openintl/cache:us-XXXX'],
+    ['openintl_queuesapp.zip','openintl/queuesapp:us-XXXX'],
+    ['openintl_application.zip','openintl/application:us-XXXX'],
+    ['openintl_searchengine.zip','openintl/searchengine:us-XXXX'],
+    ['openintl_dashboard.zip','openintl/dashboard:us-XXXX'],
+    ['openintl_portal.zip','openintl/portal:us-XXXX'],
+    ['openintl_integration.zip','openintl/integration:us-XXXX'],
+    ['openintl_chat.zip','openintl/chat:us-XXXX'],
+    ['openintl_notifications.zip','openintl/notifications:us-XXXX']
+  ];
+  detBody.innerHTML='<p style="margin:0 0 10px">La secuencia se repite <b>por cada archivo</b>: descomprimir el <code>.zip</code> para obtener el <code>.tar</code>, y cargar el <code>.tar</code> al motor Docker del servidor. La etiqueta <code>us-XXXX</code> es el identificador de compilación de la imagen.</p>'
+    +tbl(['Archivo .zip','Imagen resultante'],rows)
+    +'<p style="margin:10px 0 0">Verificación: <code>docker images</code> debe listar todas las imágenes cargadas con la misma etiqueta. Si falta alguna, el <code>up -d</code> fallará al crear ese contenedor.</p>';
+}
+
+/* ============ 5 ============ */
+function rTree(c){
+  const g=el('div','trees');
+  [['Servidor privado',['00_CA','01_Cache','02_QueuesApp','03_Application','04_SearchEngine',
+     '05_LogsCollectorPri','06_QueuesInt','07_DashboardCache','08_DashboardDB','09_Dashboard']],
+   ['Servidor público',['00_CA','10_Portal','11_OrdersMgt','12_Integration','13_Chat',
+     '14_Notifications','15_LogsCollectorPub']]
+  ].forEach((z,zi)=>{
+    const b=rv(el('div','tbox rv'),zi,150);
+    b.appendChild(el('h4',null,z[0]));
+    const p=el('pre');
+    p.textContent='directoriobase certificados/\n└── proyecto/\n    └── instancia BD/\n        └── esquema BD/';
+    b.appendChild(p);
+    const cs=el('div','chips');cs.style.marginTop='9px';
+    z[1].forEach((s,i)=>{
+      const isCA=s==='00_CA';
+      const hasCA=(s==='05_LogsCollectorPri'||s==='15_LogsCollectorPub');
+      const ch=el('span','chip rv',s);
+      if(isCA||hasCA) ch.style.borderColor='#1c5c4a';
+      cs.appendChild(rv(ch,zi*2+i,55));
+    });
+    b.appendChild(cs);g.appendChild(b);
+  });
+  c.appendChild(g);
+  const note=el('div','mut');
+  note.style.cssText='font-size:10.5px;margin-top:12px;line-height:1.6';
+  note.innerHTML='<b>miempresa.crt</b> + <b>miempresa.key</b> en los 15 subdirectorios de servicio · '
+    +'<b>CA.crt</b> solo en 00_CA, 05_LogsCollectorPri y 15_LogsCollectorPub. '
+    +'Además: composePrivateVM.yml · composePublicVM.yml · .envPrivate · .envPublic';
+  c.appendChild(note);
+}
+function dTree(){
+  const rows=[
+    ['composePrivateVM.yml','Subir y bajar los servicios del servidor privado'],
+    ['composePublicVM.yml','Subir y bajar los servicios del servidor público'],
+    ['.envPrivate','Variables del servidor privado · se renombra a .env'],
+    ['.envPublic','Variables del servidor público · se renombra a .env']
+  ];
+  detBody.innerHTML='<p style="margin:0 0 10px">Cuatro archivos base más el árbol de certificados. El directorio base lo define el operador y se declara en <code>SSL_DIR</code> [2].</p>'
+    +tbl(['Archivo','Propósito'],rows)
+    +'<p style="margin:12px 0 6px"><b>Estructura de certificados</b></p>'
+    +'<p style="margin:0 0 8px"><code>directoriobase / proyecto / instancia BD / esquema BD</code> [1][2], con estos subdirectorios:</p>'
+    +tbl(['Servidor','Subdirectorios','Origen'],[
+      ['Privado','00_CA · 01_Cache · 02_QueuesApp · 03_Application · 04_SearchEngine · 05_LogsCollectorPri · 06_QueuesInt · 07_DashboardCache · 08_DashboardDB · 09_Dashboard','01-09 en IG_21 §5.2 [1][2]; 00_CA por decisión del usuario'],
+      ['Público','00_CA · 10_Portal · 11_OrdersMgt · 12_Integration · 13_Chat · 14_Notifications · 15_LogsCollectorPub','10-15 en IG_21 §5.2 [1][2]; 00_CA por decisión del usuario']
+    ])
+    +'<p style="margin:12px 0 6px"><b>Distribución de archivos</b></p>'
+    +tbl(['Archivo','Ubicación','Copias'],[
+      ['miempresa.crt','01 a 15','15'],
+      ['miempresa.key','01 a 15','15'],
+      ['CA.crt','00_CA · 05_LogsCollectorPri · 15_LogsCollectorPub','3']
+    ])
+    +'<p style="margin:12px 0 0">El apartado 5.2 exige un certificado SSL/TLS por servicio [1][2]; el wildcard hace que el mismo par de archivos se replique en cada subdirectorio.</p>';
+}
+
+/* ============ 6 ============ */
+function rEnv(c){
+  const g=el('div','envs');
+  [{t:'.envPrivate → .env',path:'servidor privado · misma ruta del compose',
+    v:[['CA_CERT','certificado CA'],['PRIVATE_HOST','servidorprivate.miempresa.com'],
+       ['PRIVATE_URL_REVERSE_PROXY','reverse proxy'],['SSL_DIR','directoriobase certificados'],
+       ['CACHE_SUBNET','10.10.240.0/30 · A1'],['CACHE_PORT','11318 · A1']]},
+   {t:'.envPublic → .env',path:'servidor público · misma ruta del compose',
+    v:[['CA_CERT','certificado CA'],['PUBLIC_HOST','servidorpublic.miempresa.com'],
+       ['PUBLIC_URL_REVERSE_PROXY','reverse proxy'],['SSL_DIR','directoriobase certificados'],
+       ['PORTAL_SUBNET','10.10.240.24/30 · A1'],['PORTAL_PORT','11321 · A1']]}
+  ].forEach((b,bi)=>{
+    const d=rv(el('div','envbox rv'),bi,140);
+    d.appendChild(el('h4',null,b.t));
+    d.appendChild(el('div','path',b.path));
+    b.v.forEach((v,i)=>{
+      d.appendChild(rv(el('div','vrow rv','<span>'+v[0]+'</span><span>'+v[1]+'</span>'),bi*3+i,70));
+    });
+    g.appendChild(d);
+  });
+  c.appendChild(g);
+  const note=el('div','mut');
+  note.style.cssText='font-size:10.5px;margin-top:12px;line-height:1.6';
+  note.textContent='Formato: variable = { valor }. Los valores de puerto y subred provienen de los estándares definidos en el acto 2.';
+  c.appendChild(note);
+}
+function dEnv(){
+  const rows=[
+    ['6.1','Genéricas','CA_CERT, LANGUAGE, PRIVATE_HOST, PUBLIC_HOST, PRIVATE_URL_REVERSE_PROXY, PUBLIC_URL_REVERSE_PROXY, SSL_DIR, PROJECT_NAME'],
+    ['6.2','Logs','Administrador de logs y niveles'],
+    ['6.3','Usuarios y contraseñas','Credenciales de los servicios'],
+    ['6.4','Base de datos','Conexión a Oracle'],
+    ['6.5','Caché','Puerto, subred y certificado'],
+    ['6.6','Colas de aplicación','Puerto, subred y certificado'],
+    ['6.7','Aplicación','Siete subgrupos: procesos masivos, compuerta de archivos, motor de comunicación interna, gestor de mensajes de colas, flujos de trabajo, notificaciones y personalizaciones'],
+    ['6.7.2','Compuerta de archivos','APP_FILES_CNSMR, APP_FILES_SFTP_HOST, APP_FILES_SFTP_PORT, APP_FILES_SFTP_USER, APP_FILES_SFTP_PWD, APP_FILES_SFTP_BASE_DIR, más los perfiles 1 a 4 con HOST, PORT, USER, PWD y BASE_DIR cada uno'],
+    ['6.8','Búsqueda','SEARCH_URL, SEARCH_PORT, SEARCH_JMX_PORT, SEARCH_KEY, SEARCH_CERT, SEARCH_SUBNET, SEARCH_CPU_LIMIT, SEARCH_MEM_LIMIT, SEARCH_JMEMORY_MIN, SEARCH_JMEMORY_MAX']
+  ];
+  detBody.innerHTML='<p style="margin:0 0 10px">El archivo <code>.envPrivate</code> se aloja en el servidor privado, en la misma ruta del compose, y <b>se renombra a <code>.env</code></b>. El <code>.envPublic</code> hace lo propio en el público. El formato de cada línea es <code>variable = { valor }</code>.</p>'
+    +tbl(['Grupo','Nombre','Contenido'],rows)
+    +'<p style="margin:10px 0 0">El apartado 6.7.2 define la compuerta de archivos con un perfil DEFAULT y cuatro perfiles adicionales de almacenamiento, cada uno con servidor, puerto, usuario, contraseña y directorio base [2].</p>';
+}
+
+/* ============ 7 ============ */
+function rCmd(c){
+  const p=el('pre');
+  [['$ docker compose ls','cmd'],['NAME        STATUS        CONFIG FILES','mut'],['',''],
+   ['$ docker compose -p desarrollo_sf01_smartflex_priv -f composePrivateVM.yml up -d','cmd'],
+   ['✔ Servidor privado arriba','ok'],['',''],
+   ['$ docker compose -p desarrollo_sf01_smartflex_pub -f composePublicVM.yml up -d','cmd'],
+   ['✔ Servidor público arriba','ok']
+  ].forEach((l,i)=>{p.appendChild(rv(el('div',l[1]+' rv',l[0]||'&nbsp;'),i,140));});
+  c.appendChild(p);
+}
+function dCmd(){
+  const rows=[
+    ['proyecto','Identificador de cualquier índole. Ejemplo: tipo de ambiente','desarrollo'],
+    ['instancia','Nombre de la instancia de base de datos','sf01'],
+    ['esquema','Nombre del esquema de la base datos con el cual Smartflex fue instalado','smartflex'],
+    ['priv','Valor fijo','priv']
+  ];
+  detBody.innerHTML='<p style="margin:0 0 10px">El comando documentado es <code>docker compose -p nombreCompose -f composePrivateVM.yml up -d</code> [1][2]. El identificador <code>nombreCompose</code> permite diferenciar múltiples despliegues en un mismo servidor [2].</p>'
+    +tbl(['Componente','Definición','Ejemplo'],rows)
+    +'<p style="margin:10px 0 0">Resultado: <code>desarrollo_sf01_smartflex_priv</code>. Para identificar los múltiples <code>nombreCompose</code>, ejecutar <code>docker compose ls</code> [2].</p>'
+    +'<p style="margin:10px 0 0">El apartado 7.3.3 documenta además una variante con <code>--profile ha</code> para el servidor privado maestro [1], que corresponde al alcance de alta disponibilidad excluido de esta capacitación.</p>';
+}
+
+/* ============ 8 ============ */
+function rPs(c,hi){
+  const g=el('div','psgrid');
+  const sets=[
+    ['Servidor privado · prefijo sin priv',
+     ['cache','queuesapp','application','searchengine','logscollectorpriv',
+      'queuesint','dashboardcache','dashboarddb','dashboard']],
+    ['Servidor público · prefijo sin pub',
+     ['portal','ordersmanagement','integration','chat','notifications','logscollectorpub']]
+  ];
+  sets.forEach((s,si)=>{
+    const b=rv(el('div','psbox rv'+(hi===si?' hi':'')),si,150);
+    b.appendChild(el('h4',null,s[0]));
+    const h=el('div','psrow');
+    h.innerHTML='<span class="n">Names</span><span class="s">Status</span>';
+    b.appendChild(h);
+    s[1].forEach((n,i)=>{
+      const d=rv(el('div','psrow rv'),si*3+i,70);
+      d.innerHTML='<span class="n">prefijo - '+n+'</span><span class="s">up (healthy)</span>';
+      b.appendChild(d);
+    });
+    g.appendChild(b);
+  });
+  c.appendChild(g);
+  const note=el('div','mut');
+  note.style.cssText='font-size:10.5px;margin-top:11px;font-family:ui-monospace,Consolas,monospace';
+  note.textContent='docker ps --format "table {{.Names}} {{.Status}}"';
+  c.appendChild(note);
+}
+function dPs(){
+  detBody.innerHTML='<p style="margin:0 0 10px">El comando se ejecuta en cada servidor. El resultado esperado son <b>9 contenedores</b> en el privado y <b>6</b> en el público, todos en estado <code>up (healthy)</code>.</p>'
+    +'<p style="margin:0 0 6px"><b>El prefijo</b> es el <code>nombreCompose</code> sin la cadena <code>priv</code> o <code>pub</code>.</p>'
+    +'<p style="margin:0 0 6px"><b>Si un contenedor no está healthy:</b></p>'
+    +'<ul style="margin:0;padding-left:18px">'
+    +'<li><code>up (health: starting)</code> → esperar; el healthcheck aún no ha terminado</li>'
+    +'<li><code>restarting</code> → revisar <code>docker logs</code>; suele ser variable de <code>.env</code> mal configurada o certificado ausente</li>'
+    +'<li><code>exited</code> → la imagen no arrancó; verificar que la subred o el puerto no choquen con otro despliegue</li>'
+    +'</ul>'
+    +'<p style="margin:10px 0 0">No continuar con el acto 9 hasta que los 15 contenedores estén en <code>up (healthy)</code>.</p>';
+}
+
+/* ============ 9 ============ */
+const ENTIDADES=[
+  {id:'GE_HOST',badge:'u',badgeTxt:'ejemplo del usuario · no documentado',
+   head:['HOST_ID','HOST_NAME','HOST_PORT','HOST_INSTANCE','TYPE','HOST_DOMAIN'],
+   rows:[['1','oracdesar02.coopelesca.com','1521','CCPO80I01','B','172.23.8.18']],
+   cls:['','','','','','ip'],
+   nota:'Otras columnas: DESCRIPTION, SERVER_USER, SERVER_PATH, ACTUNTIL, CONECTION_ORDER. HOST_DOMAIN almacena una IP, no un dominio. HOST_INSTANCE enlaza con SA_TENANT.TENANT_NAME.'},
+  {id:'SA_TENANT',badge:'u',badgeTxt:'ejemplo del usuario · no documentado',
+   head:['TENANT_ID','TENANT_NAME','SCHEMA_NAME','DOCUMENTATION_ROUTE','TIME_ZONE'],
+   rows:[['1','CPO80I01','OPEN','/usr/local/tomcat/webapps/','America/Costa_Rica']],
+   cls:['','','','w',''],
+   nota:'TENANT_NAME se corresponde con GE_HOST.HOST_INSTANCE. SCHEMA_NAME es el esquema de base de datos del inquilino.'},
+  {id:'GE_WEBSITES',badge:'d',badgeTxt:'documentado · 5.6.1 · rutas vigentes',
+   head:['WEBSITE_ID','USERNAME','SERVER','DIRECTORY_PATH','GROUP','LAST_SYNC'],
+   rows:[
+     ['1','application','application','/usr/local/tomcat/webapps/html','13','17-NOV-26'],
+     ['8','maven','application','/usr/share/.m2','28','17-NOV-26'],
+     ['9','dashboard','dashboard','/opt/venv/lib/python3.12/site-packages/superset','29','12-NOV-26'],
+     ['6','eportal','eportal','/usr/local/tomcat/webapps','14','09-NOV-26'],
+     ['7','gtrc','gtrc','/usr/local/tomcat/webapps/html','25','09-NOV-26'],
+     ['5','osck','osck','/opt/karaf','15','09-NOV-26'],
+     ['3','chat','chat','/home/node/app/','16','09-NOV-26'],
+     ['2','notifications','application','/home/node/app/','17','13-NOV-26']
+   ],
+   cls:['','','','w','',''],
+   nota:'Ocho filas cargadas con INSERT ALL y commit. Los puntos verdes marcan las tres rutas corregidas respecto al documento: dashboard (python3.12), eportal (sin barra final) y osck (/opt/karaf). LAST_SYNC lo actualiza la sincronización del acto 10.'},
+  {id:'GE_PARAMETER',badge:'u',badgeTxt:'ejemplo del usuario · no documentado',
+   head:['PARAMETER_ID','VALUE','DESTINO'],
+   rows:[
+     ['FW_FILE_ROOT_DIR','/ArchivosOSF','—'],
+     ['PATH_PROCESS_SERVER','/i05/sfpa0708/Ejecutores/OSS/Product/General/server/bin','—'],
+     ['URL_PORTAL','https://stagex-sfpublico.coopelesca.com:11321/','público'],
+     ['BASE_URL_FOR_CONTENT','https://stagin-sfprivado.coopelesca.com:11320/','privado'],
+     ['WEB_URL','https://stagin-sfprivado.coopelesca.com:11320/html/SACME/index.html','privado'],
+     ['URL_OSCK_SERVER','https://stagex-sfpublico.coopelesca.com:11327/','público'],
+     ['URL_CONNECTION_NOTIF','https://stagex-sfpublico.coopelesca.com:11333/;http://172.23.154.2:11332','ext + int'],
+     ['APP_SERVER_EXT_URL','https://stagin-sfprivado.coopelesca.com:11320/','privado'],
+     ['APP_SERVER_INT_URL','https://stagin-sfprivado.coopelesca.com:11320/','privado']
+   ],
+   cls:['','w',''],
+   nota:'Los valores separan destinos privados y públicos, lo que respalda el modelo de dos FQDN del acto 2. URL_CONNECTION_NOTIF une una URL externa y una interna con punto y coma.'}
+];
+
+let entSel=2;
+
+function rDb(c,sel){
+  const tabs=el('div','enttabs');
+  ENTIDADES.forEach((e,i)=>{
+    const b=el('button','etab'+(e.badge==='d'?' doc':'')+(i===sel?' on':''),e.id);
+    b.type='button';
+    b.addEventListener('click',()=>{
+      entSel=i;
+      [...tabs.children].forEach((x,j)=>x.classList.toggle('on',j===i));
+      body.innerHTML='';
+      renderEnt(body,i);
+    });
+    tabs.appendChild(b);
+  });
+  c.appendChild(tabs);
+  const body=el('div');
+  c.appendChild(body);
+  renderEnt(body,sel);
+  const lg=el('div','legend');
+  lg.innerHTML='<span><i class="ok">●</i> ruta corregida respecto al documento</span>';
+  c.appendChild(lg);
+  const lk=el('div','links');
+  ['HOST_INSTANCE <b>CCPO80I01</b> ≈ TENANT_NAME <b>CPO80I01</b>',
+   'WEBSITE_ID <b>1</b> = APP_WEBSITE_ID',
+   'WEBSITE_ID <b>8</b> = APP_WEBSITE_MAVEN_ID',
+   'GE_PARAMETER separa URLs <b>privadas</b> y <b>públicas</b>'
+  ].forEach((s,i)=>lk.appendChild(rv(el('div','lk rv',s),i,90)));
+  c.appendChild(lk);
+}
+
+function renderEnt(host,sel){
+  const e=ENTIDADES[sel];
+  const box=el('div','ent rv');
+  const hd=el('div','enth');
+  hd.innerHTML='<b>'+e.id+'</b><span class="'+e.badge+'">'+e.badgeTxt+'</span>';
+  box.appendChild(hd);
+  const rows=e.rows.map(r=>{
+    const copy=r.slice();
+    if(e.id==='GE_WEBSITES'){
+      const fix=['9','6','5'].indexOf(copy[0])>=0;
+      copy[3]=fix?'\u200b'+copy[3]:copy[3];
+    }
+    return copy;
+  });
+  box.appendChild(mkTable(e.head,rows,e.cls));
+  if(e.id==='GE_WEBSITES'){
+    const t=box.querySelector('table');
+    const trs=t.querySelectorAll('tbody tr');
+    ['9','6','5'].forEach(id=>{
+      trs.forEach(tr=>{
+        if(tr.cells[0].textContent===id) tr.cells[3].classList.add('fix');
+      });
+    });
+  }
+  box.appendChild(el('div','entnote',e.nota));
+  host.appendChild(box);
+}
+
+function dDb(){
+  const sql=['BEGIN','    insert all',
+'        into ge_websites (website_id, username, server, directory_path, distri_group_id)',
+"        values (1, 'application', 'application', '/usr/local/tomcat/webapps/html', 13)",
+'        ...  (8 filas en total)','    select 1 from dual;','    commit;','END;','/'];
+  detBody.innerHTML='<p style="margin:0 0 10px">El registro se hace con un <code>INSERT ALL</code> sobre <code>ge_websites</code>, cerrado con <code>commit</code>. Son ocho filas: los siete servicios más Maven, subservicio de Aplicación.</p>'
+    +'<pre style="background:#060d18;border:1px solid #16263d;border-radius:8px;padding:10px">'+sql.join('\n')+'</pre>'
+    +'<p style="margin:10px 0 6px"><b>Correcciones obligatorias antes de ejecutar:</b></p>'
+    +'<ul style="margin:0;padding-left:18px">'
+    +'<li><code>dashboard</code>: <code>python3.11</code> → <code>python3.12</code></li>'
+    +'<li><code>osck</code>: <code>/opt/apache-karaf-4.2.4/deploy</code> → <code>/opt/karaf</code></li>'
+    +'<li><code>eportal</code>: quitar la barra final de <code>webapps/</code></li>'
+    +'</ul>'
+    +'<p style="margin:10px 0 0">Las otras tres entidades —<code>GE_HOST</code>, <code>SA_TENANT</code> y <code>GE_PARAMETER</code>— no aparecen en el IG_21. Sus valores provienen del ambiente de referencia.</p>';
+}
+
+/* ============ 10 ============ */
+const IDS=[[1,'Aplicación'],[2,'Notificaciones'],[3,'Chat'],[5,'Integraciones'],
+           [6,'Portal'],[7,'Gestión de órdenes'],[9,'Tableros inteligentes'],[8,'Maven']];
+
+function rSync(c,hi){
+  const g=el('div','idgrid');
+  IDS.forEach((x,i)=>{
+    const d=rv(el('div','idc rv'+(hi===i?' on':'')),i,90);
+    d.innerHTML='<b>'+x[0]+'</b><small>'+x[1]+'</small>';
+    d.addEventListener('click',()=>{
+      [...g.children].forEach((n,j)=>n.classList.toggle('on',j===i));
+    });
+    g.appendChild(d);
+    if(hi===undefined) setTimeout(()=>d.classList.add('on'),300+i*230);
+  });
+  c.appendChild(g);
+  const p=el('pre');
+  [['ST_BOSyncWebsite.SetWaitTime(10, 1800);','mut'],
+   ['ST_BOSyncWebsite.InitSyncWebsite(idServicio, nuErrorCode, sbErrorMessage);','cmd'],
+   ["dbms_output.put_Line('Synchronizing Websites');",''],
+   ["dbms_output.put_Line('Websites synchronized successfully');",'ok']
+  ].forEach((l,i)=>{p.appendChild(rv(el('div',l[1]+' rv',l[0]),i+8,110));});
+  c.appendChild(p);
+  const note=el('div','mut');
+  note.style.cssText='font-size:10.5px;margin-top:10px;line-height:1.6';
+  note.textContent='Ocho ejecuciones: los siete identificadores más el 8 (Maven). Haz clic en un identificador para resaltarlo.';
+  c.appendChild(note);
+}
+function dSync(){
+  const rows=[
+    ['1','Aplicación','privado'],['2','Notificaciones','público'],
+    ['3','Chat','público'],['5','Integraciones','público'],
+    ['6','Portal','público'],['7','Gestión de órdenes','público'],
+    ['8','Maven','privado · subservicio de Aplicación'],
+    ['9','Tableros inteligentes','privado']
+  ];
+  detBody.innerHTML='<p style="margin:0 0 10px">La sincronización almacena los artefactos que componen cada servicio. Se ejecuta <b>una vez por cada identificador</b>, sustituyendo <code>idServicio</code> en el bloque.</p>'
+    +tbl(['idServicio','Servicio','Servidor'],rows)
+    +'<p style="margin:10px 0 6px"><b>Parámetros del bloque:</b></p>'
+    +'<ul style="margin:0;padding-left:18px">'
+    +'<li><code>SetWaitTime(10, 1800)</code> → espera de 10 a 1800 segundos antes de abortar</li>'
+    +'<li><code>InitSyncWebsite(idServicio, ...)</code> → envía la orden de sincronización</li>'
+    +'<li><code>nuErrorCode = 0</code> → sincronización exitosa; cualquier otro valor es error</li>'
+    +'</ul>'
+    +'<p style="margin:10px 0 0">Al terminar, la columna <code>LAST_SYNC</code> de <code>GE_WEBSITES</code> queda actualizada con la fecha de la corrida.</p>';
+}
+
+/* ============ 11 · LICENCIAMIENTO Y PRIMER ACCESO ============ */
+const SF_URL='stagin-sfprivado.coopelesca.com:11320/html/SACME/index.html#!login';
+
+function rFinal(c){
+  const host=el('div');
+  c.appendChild(host);
+  renderSfLogin(host);
+}
+
+function renderSfLogin(host){
+  host.innerHTML='';
+
+  const br=el('div','browser rv');
+  const bar=el('div','bbr');
+  bar.innerHTML='<span></span><span></span><span></span><em>'+SF_URL+'</em>';
+  br.appendChild(bar);
+
+  const stage=el('div','sfstage');
+  const card=el('div','sfcard');
+
+  const logo=el('div','sflogo');
+  logo.innerHTML='<b>Smartflex</b><i>◆</i>';
+  card.appendChild(logo);
+
+  card.appendChild(el('div','sftitle','Iniciar sesión'));
+
+  const f1=el('div','sffield');
+  f1.innerHTML='<label><b>*</b> Usuario</label>';
+  const i1=el('input','sfinput');
+  i1.value='admisecs';
+  i1.readOnly=true;
+  f1.appendChild(i1);
+  f1.appendChild(el('span','sficon','✕'));
+  card.appendChild(f1);
+
+  const f2=el('div','sffield');
+  f2.innerHTML='<label><b>*</b> Contraseña</label>';
+  const i2=el('input','sfinput');
+  i2.type='password';
+  i2.value='xxxxxxxxxxxx';
+  i2.readOnly=true;
+  f2.appendChild(i2);
+  f2.appendChild(el('span','sficon','👁'));
+  card.appendChild(f2);
+
+  const btn=el('button','sfbtn','Ingresar');
+  btn.type='button';
+  card.appendChild(btn);
+
+  card.appendChild(el('span','sfforgot','¿Olvidó su contraseña?'));
+
+  stage.appendChild(card);
+  br.appendChild(stage);
+  host.appendChild(br);
+
+  btn.addEventListener('click',()=>renderSfApp(host));
+}
+
+function renderSfApp(host){
+  host.innerHTML='';
+
+  const br=el('div','browser rv');
+  const bar=el('div','bbr');
+  bar.innerHTML='<span></span><span></span><span></span><em>stagin-sfprivado.coopelesca.com:11320/html/SACME/index.html</em>';
+  br.appendChild(bar);
+
+  const app=el('div','sfapp');
+
+  const ab=el('div','sfappbar');
+  ab.innerHTML='<b>Smartflex · admisecs</b><span>sesión iniciada</span>';
+  app.appendChild(ab);
+
+  const body=el('div','sfappbody');
+
+  const menu=el('div','sfmenu');
+  ['Inicio','Operaciones','Configuración','Licenciamiento','Reportes'].forEach((m,i)=>{
+    const b=el('button','sfmi'+(i===3?' on':''),m);
+    b.type='button';
+    b.addEventListener('click',()=>{
+      [...menu.children].forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+    });
+    menu.appendChild(b);
+  });
+  body.appendChild(menu);
+
+  const steps=[
+    ['Abrir la URL de Smartflex en el navegador','https://stagin-sfprivado.coopelesca.com:11320/html/SACME/index.html'],
+    ['Ingresar con el usuario','admisecs'],
+    ['Seleccionar la opción del menú','Licenciamiento'],
+    ['Ingresar la licencia','4 dígitos'],
+    ['Ambiente licenciado','primer acceso al aplicativo']
+  ];
+
+  const wrap=el('div','steps');
+  const nodes=[];
+  steps.forEach((s,i)=>{
+    const d=rv(el('div','st rv'),i,120);
+    d.innerHTML='<span class="stn">'+(i+1)+'</span><span class="stx"><b>'+s[0]+'</b><small>'+s[1]+'</small></span>';
+    d.addEventListener('click',()=>{
+      nodes.forEach(x=>x.classList.remove('on','ok'));
+      d.classList.add('on');
+      if(i===nodes.length-1){
+        d.classList.remove('on');d.classList.add('ok');
+        br.classList.add('done');
+        ab.innerHTML='<b>Smartflex · admisecs</b><span>ambiente licenciado</span>';
+      } else {
+        br.classList.remove('done');
+        ab.innerHTML='<b>Smartflex · admisecs</b><span>sesión iniciada</span>';
+      }
+    });
+    wrap.appendChild(d);nodes.push(d);
+  });
+  body.appendChild(wrap);
+
+  app.appendChild(body);
+  br.appendChild(app);
+  host.appendChild(br);
+
+  nodes.forEach((d,i)=>{
+    setTimeout(()=>{
+      nodes.forEach(x=>x.classList.remove('on'));
+      d.classList.add('on');
+      if(i===nodes.length-1){
+        d.classList.remove('on');d.classList.add('ok');
+        br.classList.add('done');
+        ab.innerHTML='<b>Smartflex · admisecs</b><span>ambiente licenciado</span>';
+      }
+    },400+i*900);
+  });
+}
+
+function dFinal(){
+  detBody.innerHTML='<p style="margin:0 0 10px">El licenciamiento es el último paso y confirma que todo el despliegue quedó correcto: si la licencia se aplica sin error, los servicios están operativos y comunicándose.</p>'
+    +'<p style="margin:12px 0 6px"><b>Pantalla de inicio de sesión</b></p>'
+    +tbl(['Elemento','Contenido'],[
+      ['URL','stagin-sfprivado.coopelesca.com:11320/html/SACME/index.html#!login'],
+      ['Logotipo','Smartflex'],
+      ['Título','Iniciar sesión'],
+      ['Usuario','admisecs'],
+      ['Contraseña','campo enmascarado con opción de mostrar'],
+      ['Acción','botón Ingresar'],
+      ['Enlace','¿Olvidó su contraseña?']
+    ])
+    +'<p style="margin:12px 0 6px"><b>Qué valida implícitamente el primer acceso:</b></p>'
+    +'<ul style="margin:0;padding-left:18px">'
+    +'<li>La URL responde → DNS, reverse proxy y certificado correctos</li>'
+    +'<li>El login funciona → Aplicación y base de datos conectadas</li>'
+    +'<li>El menú Licenciamiento aparece → sincronización de recursos completada</li>'
+    +'<li>La licencia se acepta → el ambiente queda habilitado para uso</li>'
+    +'</ul>'
+    +'<p style="margin:12px 0 0">Si algún paso anterior falló, el síntoma aparece aquí. Es el punto de control final del despliegue.</p>';
+}
+
+/* ============ ACTOS ============ */
+const ACTS=[
+ {n:1,title:'Arquitectura de contenedores',sec:'3.1 · 3.2 · 3.3 · 5.4.1',status:'doc',
+  desc:'Cada servidor cumple un rol distinto. Elige un servidor y toca un contenedor para ver su descripción funcional.',
+  subs:[{l:'Servidor privado',a:0},{l:'Servidor público',a:1},{l:'Base de datos',a:2}],
+  gap:'',
+  render:(c,sel)=>rArq(c,sel),detail:dArq,def:0},
+
+ {n:2,title:'FQDN, alias, certificados, TLS, subredes y puertos',sec:'5.2 · 6.1 · red',status:'par',
+  desc:'Antes de tocar los compose se define el direccionamiento completo: alias y FQDN resolubles, certificados wildcard replicados por servicio, el handshake TLS, las subredes /30 por ambiente y el estándar de puertos.',
+  subs:[{l:'FQDN y alias',a:'fqdn'},{l:'Certificados',a:'certs'},{l:'TLS',a:'tls'},
+        {l:'Subredes',a:'subnets'},{l:'Puertos',a:'ports'}],
+  gap:'',
+  render:(c,sel)=>{
+    act2Tab=sel||'fqdn';
+    if(sel==='certs') rCerts(c);
+    else if(sel==='tls') rTls(c);
+    else if(sel==='subnets') rSubnets(c);
+    else if(sel==='ports') rPorts(c);
+    else rFqdn(c);
+  },
+  detail:act2Detail, def:'fqdn'},
+
+ {n:3,title:'Descarga de imágenes',sec:'4.1',status:'doc',
+  desc:'Se inicia sesión en el repositorio y se navega por las carpetas hasta la ruta final, donde se descargan las imágenes y los archivos de configuración.',
+  subs:[{l:'Autenticación',a:'auth'},{l:'Descargar',a:'download'}],
+  gap:'',
+  render:(c,sel)=>{
+    act3Tab=sel||'auth';
+    if(sel==='download') rDownload(c);
+    else rAuth(c);
+  },
+  detail:act3Detail, def:'auth'},
+
+ {n:4,title:'Carga de imágenes al Docker',sec:'4.2',status:'doc',
+  desc:'Por cada archivo: descomprimir el .zip para obtener el .tar y cargarlo al motor Docker del servidor.',
+  subs:[{l:'unzip'},{l:'docker load'},{l:'Verificar'}],
+  gap:'',
+  render:rLoad,detail:dLoad},
+
+ {n:5,title:'Archivos y certificados SSL/TLS',sec:'5.1 · 5.2',status:'doc',
+  desc:'Cuatro archivos base y el árbol de certificados: 00_CA más 15 subdirectorios de servicio, con el par de certificado replicado en cada uno.',
+  subs:[{l:'Archivos base'},{l:'Árbol'},{l:'Privado 01-09'},{l:'Público 10-15'}],
+  gap:'',
+  render:rTree,detail:dTree},
+
+ {n:6,title:'Configuración de variables .env',sec:'5.3 · 6',status:'doc',
+  desc:'.envPrivate se aloja en el privado y .envPublic en el público, ambos renombrados a .env en la misma ruta del compose.',
+  subs:[{l:'Alojar'},{l:'Renombrar'},{l:'Asignar valores'}],
+  gap:'Formato variable = { valor }. Los valores de puerto y subred se toman de los estándares del acto 2. El apartado 6.7.2 define la compuerta de archivos con un perfil DEFAULT y cuatro perfiles adicionales [2].',
+  render:rEnv,detail:dEnv},
+
+ {n:7,title:'Subir servicios',sec:'5.4 · 7.3.3',status:'doc',
+  desc:'Dos comandos, uno por servidor, con nombreCompose según la convención proyecto_instancia_esquema_priv / _pub.',
+  subs:[{l:'Identificador'},{l:'up privado'},{l:'up público'},{l:'Verificar stack'}],
+  gap:'El comando documentado es docker compose -p nombreCompose -f composePrivateVM.yml up -d [1][2]. Verificar el stack con docker compose ls [2]. La variante con --profile ha del apartado 7.3.3 [1] pertenece al alcance de alta disponibilidad, excluido.',
+  render:rCmd,detail:dCmd},
+
+ {n:8,title:'Validación de arranque',sec:'5.4.1',status:'doc',
+  desc:'docker ps --format confirma nueve contenedores en el privado y seis en el público, todos en up (healthy).',
+  subs:[{l:'docker ps'},{l:'Privado 9',a:0},{l:'Público 6',a:1},{l:'Todos healthy'}],
+  gap:'El prefijo corresponde al nombreCompose sin la cadena priv o pub.',
+  render:(c,sel)=>rPs(c,sel),detail:dPs,def:0},
+
+ {n:9,title:'Entidades de configuración en base de datos',sec:'5.6.1 · ejemplo',status:'par',
+  desc:'Cuatro entidades: GE_HOST, SA_TENANT, GE_WEBSITES y GE_PARAMETER. Haz clic en cada pestaña para ver su contenido.',
+  subs:[{l:'GE_HOST',a:0},{l:'SA_TENANT',a:1},{l:'GE_WEBSITES',a:2},{l:'GE_PARAMETER',a:3}],
+  gap:'Las rutas del INSERT ALL del apartado 5.6.1 están obsoletas en dashboard (python3.11), eportal (barra final) y osck (/opt/apache-karaf-4.2.4/deploy): deben corregirse antes de ejecutar. GE_HOST, SA_TENANT y GE_PARAMETER provienen del ejemplo, no del IG_21.',
+  render:(c,sel)=>rDb(c,sel),detail:dDb,def:2},
+
+ {n:10,title:'Ejecución de la sincronización',sec:'5.6.2',status:'doc',
+  desc:'Se envía la orden para alojar los componentes de los servicios con ST_BOSyncWebsite.InitSyncWebsite por cada idServicio.',
+  subs:[{l:'SetWaitTime'},{l:'8 ejecuciones'},{l:'Verificar LAST_SYNC'}],
+  gap:'Ocho ejecuciones: identificadores 1, 2, 3, 5, 6, 7 y 9, más el 8 (Maven). El apartado 5.6 lista seis servicios con artefactos, sin Notificaciones, aunque 5.6.2 sí incluye el identificador 2.',
+  render:rSync,detail:dSync},
+
+ {n:11,title:'Licenciamiento y primer acceso',sec:'procedimiento del usuario',status:'par',
+  desc:'Se abre la URL de Smartflex en el servidor privado, se inicia sesión con el usuario admisecs y se ingresa la licencia de 4 dígitos para habilitar el ambiente.',
+  subs:[{l:'Abrir URL'},{l:'Login'},{l:'Menú'},{l:'Licencia'},{l:'Acceso'}],
+  gap:'El procedimiento proviene de tu conocimiento y de la captura del ambiente, no del IG_21: ninguna fuente del contexto cubre el licenciamiento. No está definido qué ocurre si la licencia es rechazada, ni si hay límite de intentos, ni dónde se obtiene el código.',
+  render:rFinal,detail:dFinal}
+];
+
+/* ============ Navegación ============ */
+let idx=0,timer=null;
+
+ACTS.forEach((a,i)=>{
+  const b=document.createElement('button');
+  b.className='ritem';
+  b.innerHTML='<span class="rn">'+a.n+'</span><span class="rt">'+a.title+'</span><span class="rd '+a.status+'"></span>';
+  b.addEventListener('click',()=>{stop();go(i);});
+  rail.appendChild(b);
+});
+
+function renderSubs(a){
+  substeps.innerHTML='';
+  (a.subs||[]).forEach((s,k)=>{
+    const b=el('button','ss rv','<b>'+(k+1)+'</b>'+s.l);
+    b.type='button';
+    b.addEventListener('click',()=>{
+      [...substeps.children].forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      if(s.a!==undefined){
+        canvas.innerHTML='';
+        a.render(canvas,s.a);
+        detBody.innerHTML='';
+        a.detail();
+      }
+    });
+    substeps.appendChild(b);
+    setTimeout(()=>b.classList.add('on'),250+k*140);
+  });
+}
+
+function go(i){
+  idx=(i+ACTS.length)%ACTS.length;
+  const a=ACTS[idx];
+  badge.textContent=a.sec;
+  actTitle.textContent=a.n+'. '+a.title;
+  actDesc.textContent=a.desc;
+
+  if(a.gap){
+    gapNote.textContent=a.gap;
+    gapNote.className='gapnote'+(a.status==='doc'?' ok':'');
+    gapNote.style.display='';
+  } else {
+    gapNote.textContent='';
+    gapNote.style.display='none';
+  }
+
+  canvas.innerHTML='';
+  a.render(canvas,a.def);
+  renderSubs(a);
+
+  detBody.innerHTML='';
+  a.detail();
+  detBox.open=false;
+
+  [...rail.children].forEach((c,j)=>c.classList.toggle('on',j===idx));
+  counter.textContent='Acto '+(idx+1)+' de '+ACTS.length;
+  progBar.style.width=((idx+1)/ACTS.length*100)+'%';
+}
+function stop(){if(timer){clearInterval(timer);timer=null;}playBtn.textContent='▶ Reproducir';}
+
+playBtn.addEventListener('click',()=>{
+  if(timer){stop();return;}
+  playBtn.textContent='⏸ Pausar';
+  timer=setInterval(()=>go(idx+1),8000);
+});
+document.getElementById('prev').addEventListener('click',()=>{stop();go(idx-1);});
+document.getElementById('next').addEventListener('click',()=>{stop();go(idx+1);});
+
+document.getElementById('modeBtn').addEventListener('click',function(){
+  document.body.classList.toggle('pres');
+  const on=document.body.classList.contains('pres');
+  this.classList.toggle('on',on);
+  this.textContent=on?'◼ Salir de presentación':'◻ Modo presentación';
+});
+
+go(0);
+</script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
