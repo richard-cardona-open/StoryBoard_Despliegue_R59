@@ -228,6 +228,9 @@ const ARCHIVOS_ENV = [
   { id: 'pub', corto: '.envPublic', t: '.envPublic → .env', path: 'servidor público · misma ruta del compose', secciones: ENV_PUB, file: 'envPublic.env' },
 ];
 
+/** búsqueda del acto 6 que sobrevive al remontado del canvas al alternar archivo */
+let qGuardada = '';
+
 /** Contexto de inyección compartido por la vista y el botón de descarga del acto 6 */
 function useCtxEnv(): CtxEnv {
   const {
@@ -242,12 +245,40 @@ function useCtxEnv(): CtxEnv {
 }
 
 /** Acto 6 · Configuración de variables .env (con inyección de actos 2 y 5) */
-export function Acto6Env({ sel }: { sel?: SubArg }) {
+export function Acto6Env({ sel, onSel }: { sel?: SubArg; onSel?: (a?: SubArg) => void }) {
   const { ambiente, setAmbiente } = useHosts();
   const ctx = useCtxEnv();
+  // qGuardada conserva la búsqueda al remontar (el canvas cambia de key al alternar archivo)
+  const [q, setQ] = useState(qGuardada);
 
   // Un solo archivo visible a la vez: .envPrivate por defecto, .envPublic con el 2º subpaso
   const b = ARCHIVOS_ENV.find((a) => a.id === sel) ?? ARCHIVOS_ENV[0];
+  const qn = q.trim().toLowerCase();
+
+  /** variables del archivo que coinciden con la búsqueda n (por nombre o valor); sin query = todas */
+  const coincidencias = (a: (typeof ARCHIVOS_ENV)[number], n: string) => {
+    const todas = a.secciones.flatMap((s) => s.vars);
+    if (n === '') return todas;
+    return todas.filter((v) => {
+      const r = clasificar(v.v, ctx);
+      return v.n.toLowerCase().includes(n) || (r.txt || '').toLowerCase().includes(n);
+    });
+  };
+  const coPriv = coincidencias(ARCHIVOS_ENV[0], qn).length;
+  const coPub = coincidencias(ARCHIVOS_ENV[1], qn).length;
+  const coVis = b.id === 'priv' ? coPriv : coPub;
+
+  /** al buscar, salta automáticamente al archivo con coincidencias si el visible no tiene */
+  const buscar = (txt: string) => {
+    setQ(txt);
+    qGuardada = txt;
+    const n = txt.trim().toLowerCase();
+    if (n === '') return;
+    if (coincidencias(b, n).length === 0 && onSel) {
+      if (b.id === 'priv' && coincidencias(ARCHIVOS_ENV[1], n).length > 0) onSel('pub');
+      else if (b.id === 'pub' && coincidencias(ARCHIVOS_ENV[0], n).length > 0) onSel('priv');
+    }
+  };
 
   return (
     <>
@@ -261,10 +292,29 @@ export function Acto6Env({ sel }: { sel?: SubArg }) {
         ))}
       </div>
 
+      <div className="envsearch">
+        <span className="lupa">🔍</span>
+        <input
+          type="search"
+          placeholder={`Buscar variable o valor en ambos .env… (${coPriv} en privado · ${coPub} en público)`}
+          value={q}
+          onChange={(e) => buscar(e.target.value)}
+        />
+        {q !== '' && (
+          <button type="button" className="limpiar" onClick={() => setQ('')}>✕</button>
+        )}
+      </div>
+
       <div className="leyenda">
-        <i><span className="dot iny" /> inyectado desde actos 2 y 5</i>
-        <i><span className="dot def" /> valor por defecto (no productivo)</i>
-        <i><span className="dot ph" /> placeholder · se llena con la lógica del ambiente</i>
+        {qn === '' ? (
+          <>
+            <i><span className="dot iny" /> inyectado desde actos 2 y 5</i>
+            <i><span className="dot def" /> valor por defecto (no productivo)</i>
+            <i><span className="dot ph" /> placeholder · se llena con la lógica del ambiente</i>
+          </>
+        ) : (
+          <i>{coVis} coincidencia{coVis === 1 ? '' : 's'} en {b.corto}{q !== '' && coPriv + coPub === 0 ? ' · sin resultados en ningún archivo' : ''}</i>
+        )}
       </div>
 
       <div className="envs">
@@ -272,20 +322,24 @@ export function Acto6Env({ sel }: { sel?: SubArg }) {
           <h4>{b.t}</h4>
           <div className="path">{b.path}</div>
           <div className="envfile">
-            {b.secciones.map((sec) => (
-              <div key={b.t + sec.t}>
-                <div className="envsec"># {sec.t}</div>
-                {sec.vars.map((v) => {
-                  const r = clasificar(v.v, ctx);
-                  return (
-                    <div key={v.n} className="envline">
-                      <span className="n">{v.n}=</span>
-                      <span className={`v ${r.cls}`}>{r.cls === 'ph' ? `{${v.n}}` : r.txt || '\u00A0'}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
+            {b.secciones.map((sec) => {
+              const vars = coincidencias(b, qn).filter((v) => sec.vars.includes(v));
+              if (vars.length === 0) return null;
+              return (
+                <div key={b.t + sec.t}>
+                  <div className="envsec"># {sec.t}</div>
+                  {vars.map((v) => {
+                    const r = clasificar(v.v, ctx);
+                    return (
+                      <div key={v.n} className="envline">
+                        <span className="n">{v.n}=</span>
+                        <span className={`v ${r.cls}`}>{r.cls === 'ph' ? `{${v.n}}` : r.txt || '\u00A0'}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -218,6 +218,14 @@ font-size:9px;font-weight:700;background:#16253a;border:1px solid var(--line);co
 .tlsx small{display:block;color:var(--mut);font-size:9.5px;margin-top:2px;line-height:1.5}
 
 .envsel{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.envsearch{display:flex;align-items:center;gap:8px;margin-bottom:10px;
+background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:6px 10px}
+.envsearch .lupa{font-size:11px;opacity:.75}
+.envsearch input{flex:1;background:none;border:none;outline:none;color:var(--txt);
+font-family:ui-monospace,Consolas,monospace;font-size:10.5px}
+.envsearch input::placeholder{color:var(--mut)}
+.envsearch .limpiar{background:none;border:none;color:var(--mut);cursor:pointer;font-size:11px;padding:0 2px}
+.envsearch .limpiar:hover{color:#dff3ff}
 .rangobox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;
 background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
 .rangobox small{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
