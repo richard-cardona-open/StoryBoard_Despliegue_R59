@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ACTS } from './data/actos';
 import type { SubArg } from './data/tipos';
 import { DetailPanel, Rail, Substeps } from './components/layout';
+import { BotonDescargarEnv } from './components/acts/ActosProceso';
 import { HostsProvider } from './components/HostsContext';
 
 const INTERVALO_AUTOPLAY = 8000;
@@ -67,7 +68,9 @@ function Storyboard() {
           <h2>{acto.n}. {acto.title}</h2>
           <p className="desc">{acto.desc}</p>
 
-          <Substeps act={acto} sub={sub} onPick={elegirSub} />
+          <Substeps act={acto} sub={sub} onPick={elegirSub}>
+            {acto.n === 6 && <BotonDescargarEnv sel={sub ?? acto.def} />}
+          </Substeps>
 
           <div className="canvas" key={`${acto.n}-${sub ?? ''}`}>
             <acto.Render sel={sub ?? acto.def} onSel={elegirSub} />

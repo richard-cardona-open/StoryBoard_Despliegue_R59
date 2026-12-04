@@ -4,6 +4,7 @@ import { useHosts } from '../HostsContext';
 import type { DatoEjemploK } from '../HostsContext';
 import { ENV_PRIV, ENV_PUB, clasificar } from '../../data/env';
 import type { CtxEnv } from '../../data/env';
+import type { SubArg } from '../../data/tipos';
 
 /** Acto 4 · Carga de imágenes al Docker */
 export function Acto4Carga() {
@@ -221,23 +222,32 @@ export function Acto5Archivos() {
   );
 }
 
-/** Acto 6 · Configuración de variables .env (con inyección de actos 2 y 5) */
-export function Acto6Env() {
+/** Archivos .env del acto 6: id de subpaso, título, ruta, secciones y nombre al descargar */
+const ARCHIVOS_ENV = [
+  { id: 'priv', corto: '.envPrivate', t: '.envPrivate → .env', path: 'servidor privado · misma ruta del compose', secciones: ENV_PRIV, file: 'envPrivate.env' },
+  { id: 'pub', corto: '.envPublic', t: '.envPublic → .env', path: 'servidor público · misma ruta del compose', secciones: ENV_PUB, file: 'envPublic.env' },
+];
+
+/** Contexto de inyección compartido por la vista y el botón de descarga del acto 6 */
+function useCtxEnv(): CtxEnv {
   const {
     fqdnPriv, fqdnPub, aliasExt, ipPriv, ipPub, instancia, proyecto, esquema, dominio,
-    ipBd, puertoBd, sftpHost, sftpUser, sftpPwd, sftpBaseDir, ambiente, setAmbiente, subred,
+    ipBd, puertoBd, sftpHost, sftpUser, sftpPwd, sftpBaseDir, ambiente, subred,
   } = useHosts();
-
-  const ctx: CtxEnv = {
+  return {
     fqdnPriv, fqdnPub, aliasExt, ipPriv, ipPub,
     instancia, proyecto, esquema, dominio, ipBd, puertoBd,
     sftpHost, sftpUser, sftpPwd, sftpBaseDir, ambiente, subred,
   };
+}
 
-  const archivos = [
-    { t: '.envPrivate → .env', path: 'servidor privado · misma ruta del compose', secciones: ENV_PRIV },
-    { t: '.envPublic → .env', path: 'servidor público · misma ruta del compose', secciones: ENV_PUB },
-  ];
+/** Acto 6 · Configuración de variables .env (con inyección de actos 2 y 5) */
+export function Acto6Env({ sel }: { sel?: SubArg }) {
+  const { ambiente, setAmbiente } = useHosts();
+  const ctx = useCtxEnv();
+
+  // Un solo archivo visible a la vez: .envPrivate por defecto, .envPublic con el 2º subpaso
+  const b = ARCHIVOS_ENV.find((a) => a.id === sel) ?? ARCHIVOS_ENV[0];
 
   return (
     <>
@@ -258,28 +268,26 @@ export function Acto6Env() {
       </div>
 
       <div className="envs">
-        {archivos.map((b, bi) => (
-          <div className="envbox rv" key={b.t} style={rvStyle(bi, 140)}>
-            <h4>{b.t}</h4>
-            <div className="path">{b.path}</div>
-            <div className="envfile">
-              {b.secciones.map((sec) => (
-                <div key={b.t + sec.t}>
-                  <div className="envsec"># {sec.t}</div>
-                  {sec.vars.map((v) => {
-                    const r = clasificar(v.v, ctx);
-                    return (
-                      <div key={v.n} className="envline">
-                        <span className="n">{v.n}=</span>
-                        <span className={`v ${r.cls}`}>{r.cls === 'ph' ? `{${v.n}}` : r.txt || '\u00A0'}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              ))}
-            </div>
+        <div className="envbox rv" key={b.t} style={rvStyle(0, 140)}>
+          <h4>{b.t}</h4>
+          <div className="path">{b.path}</div>
+          <div className="envfile">
+            {b.secciones.map((sec) => (
+              <div key={b.t + sec.t}>
+                <div className="envsec"># {sec.t}</div>
+                {sec.vars.map((v) => {
+                  const r = clasificar(v.v, ctx);
+                  return (
+                    <div key={v.n} className="envline">
+                      <span className="n">{v.n}=</span>
+                      <span className={`v ${r.cls}`}>{r.cls === 'ph' ? `{${v.n}}` : r.txt || '\u00A0'}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
       </div>
       <p className="mut" style={{ fontSize: '10.5px', marginTop: 12, lineHeight: 1.6 }}>
         Los FQDN editados en el acto 2 llenan <code>PRIVATE_HOST</code>/<code>PUBLIC_HOST</code> y
@@ -288,6 +296,41 @@ export function Acto6Env() {
         <code>SSL_DIR</code>, <code>CA_CERT</code> y los pares <code>*_CERT/*_KEY</code>.
       </p>
     </>
+  );
+}
+
+/** Botón del acto 6: descarga el .env mostrado con los valores visualizados en ese instante */
+export function BotonDescargarEnv({ sel }: { sel?: SubArg }) {
+  const ctx = useCtxEnv();
+  const b = ARCHIVOS_ENV.find((a) => a.id === sel) ?? ARCHIVOS_ENV[0];
+
+  const descargar = () => {
+    // Mismo contenido que se renderiza en el envfile (placeholders {VAR} incluidos)
+    const texto = b.secciones
+      .map((sec) => [
+        `# ${sec.t}`,
+        ...sec.vars.map((v) => {
+          const r = clasificar(v.v, ctx);
+          return `${v.n}=${r.cls === 'ph' ? `{${v.n}}` : r.txt}`;
+        }),
+        '',
+      ])
+      .flat()
+      .join('\n');
+    const url = URL.createObjectURL(new Blob([texto], { type: 'text/plain;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = b.file;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <button type="button" className="ss rv" onClick={descargar}
+      title={`Descarga ${b.file} con los valores mostrados en este momento`}>
+      <b>⬇</b>
+      Descargar {b.corto}
+    </button>
   );
 }
 

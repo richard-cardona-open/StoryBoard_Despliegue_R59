@@ -103,8 +103,9 @@ export const ACTS: Acto[] = [
   {
     n: 6, title: 'Configuración de variables .env', sec: '5.3 · 6', status: 'doc',
     desc: '.envPrivate se aloja en el privado y .envPublic en el público, ambos renombrados a .env en la misma ruta del compose.',
-    subs: [{ l: 'Alojar' }, { l: 'Renombrar' }, { l: 'Asignar valores' }],
+    subs: [{ l: '.envPrivate', a: 'priv' }, { l: '.envPublic', a: 'pub' }],
     gap: '',
+    def: 'priv',
     Render: Acto6Env, Detail: DetalleEnv,
   },
   {

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { ACTS } from '../data/actos';
 import type { Acto, SubStepDef } from '../data/actos';
 import type { SubArg } from '../data/tipos';
@@ -34,10 +35,12 @@ export function Substeps({
   act,
   sub,
   onPick,
+  children,
 }: {
   act: Acto;
   sub: SubArg | undefined;
   onPick: (a?: SubArg) => void;
+  children?: ReactNode;
 }) {
   const [encendidos, setEncendidos] = useState<number[]>([]);
 
@@ -63,6 +66,7 @@ export function Substeps({
           {s.l}
         </button>
       ))}
+      {children}
     </div>
   );
 }
