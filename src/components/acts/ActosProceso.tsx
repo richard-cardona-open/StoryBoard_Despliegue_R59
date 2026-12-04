@@ -346,7 +346,7 @@ export function Acto6Env({ sel, onSel }: { sel?: SubArg; onSel?: (a?: SubArg) =>
       <p className="mut" style={{ fontSize: '10.5px', marginTop: 12, lineHeight: 1.6 }}>
         Los FQDN editados en el acto 2 llenan <code>PRIVATE_HOST</code>/<code>PUBLIC_HOST</code> y
         las URLs; los puertos y subredes del estándar llenan las variables <code>*_PORT</code> y{' '}
-        <code>*_SUBNET</code> del ambiente elegido; los datos del acto 5 llenan{' '}
+        <code>*_SUBNET</code> del ambiente elegido; los datos del acto 3 llenan{' '}
         <code>SSL_DIR</code>, <code>CA_CERT</code> y los pares <code>*_CERT/*_KEY</code>.
       </p>
     </>

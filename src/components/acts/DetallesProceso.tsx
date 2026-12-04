@@ -104,7 +104,7 @@ export function DetalleEnv() {
       <p style={{ margin: '10px 0 0' }}>
         <b>Flujo de inyección:</b> los FQDN editables del acto 2 llenan las URLs compuestas y el
         estándar de puertos y subredes del mismo acto llena <code>*_PORT</code> y{' '}
-        <code>*_SUBNET</code> según el ambiente (A1–A5); los datos del acto 5 llenan{' '}
+        <code>*_SUBNET</code> según el ambiente (A1–A5); los datos del acto 3 llenan{' '}
         <code>SSL_DIR</code>, <code>CA_CERT</code> y los pares <code>*_CERT/*_KEY</code> con el
         wildcard del dominio. Orígenes especiales: <code>PRIVATE_IP</code> y{' '}
         <code>PRIVATE_HOST</code> vienen de la misma fuente (la IP editable del host privado);{' '}
@@ -175,7 +175,7 @@ export function DetallePs() {
         </li>
       </ul>
       <p style={{ margin: '10px 0 0' }}>
-        No continuar con el acto 9 hasta que los 15 contenedores estén en <code>up (healthy)</code>.
+        No continuar con la sincronización (acto 10) hasta que los 15 contenedores estén en <code>up (healthy)</code>.
       </p>
     </>
   );

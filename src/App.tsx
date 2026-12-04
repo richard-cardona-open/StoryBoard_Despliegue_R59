@@ -69,7 +69,7 @@ function Storyboard() {
           <p className="desc">{acto.desc}</p>
 
           <Substeps act={acto} sub={sub} onPick={elegirSub}>
-            {acto.n === 6 && <BotonDescargarEnv sel={sub ?? acto.def} />}
+            {acto.n === 4 && <BotonDescargarEnv sel={sub ?? acto.def} />}
           </Substeps>
 
           <div className="canvas" key={`${acto.n}-${sub ?? ''}`}>

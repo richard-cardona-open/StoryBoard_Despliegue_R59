@@ -311,7 +311,7 @@ function VistaArchivos() {
         <b>Servidor de archivos</b>
         <p>
           Es un servidor <b>SFTP</b> —la caja <i>Files Managem</i> del diagrama del acto 1— que
-          cumple dos funciones: aloja el <b>paquete de despliegue</b> que se descarga en el acto 3
+          cumple dos funciones: aloja el <b>paquete de despliegue</b> que se descarga en el acto 5
           (16 imágenes <code>.zip</code>, los dos <code>compose*.yml</code> y los dos{' '}
           <code>.env</code>) y recibe los archivos que intercambia la plataforma a través de la{' '}
           <b>compuerta de archivos</b> del contenedor Application (<code>filegateway.properties</code>).
@@ -334,7 +334,7 @@ function VistaArchivos() {
       <TablaDet head={['Variable .env', 'Valor', 'Descripción']} rows={vars} />
       <p className="mut" style={{ fontSize: '10.5px', marginTop: 12, lineHeight: 1.6 }}>
         Lo que escribas aquí se inyecta en las variables <code>APP_FILES_SFTP_*</code> del{' '}
-        <code>.envPrivate</code> del acto 6.
+        <code>.envPrivate</code> del acto 4.
       </p>
     </>
   );
@@ -494,7 +494,7 @@ export function DetalleServArchivos() {
       <p style={{ margin: '0 0 10px' }}>
         El servidor de archivos es un <b>SFTP externo</b> a los servidores de contenedores. Cumple
         dos funciones: es el <b>origen del paquete de despliegue</b> (imágenes <code>.zip</code>,{' '}
-        <code>compose*.yml</code> y <code>.env</code> que se descargan en el acto 3) y es el{' '}
+        <code>compose*.yml</code> y <code>.env</code> que se descargan en el acto 5) y es el{' '}
         <b>destino de la compuerta de archivos</b> (<code>filegateway.properties</code>) del
         contenedor Application.
       </p>
